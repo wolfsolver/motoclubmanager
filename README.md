@@ -3,6 +3,9 @@
 > The ultimate B2B2C Multi-Tenant platform for Motorcycle Clubs, Ambassadors, and Riders. 
 > Bridging the gap between club logistics (like *Spond*) and the riding experience (like *Rever*).
 
+* **Join the community:** [https://motoclubmanager.app](https://motoclubmanager.app)
+* **Not sure yet and want to play around?** Try the sandbox at [https://test.motoclubmanager.app](https://test.motoclubmanager.app)
+
 <p align="center">
   <img src="docs/site/infographic-motoclubmanager-en.jpg" alt="MotoClubManager.App Infographic" width="100%" />
 </p>
