@@ -1,28 +1,83 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="it">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting...</title>
-    <script>
-        (function () {
-            const langs = navigator.languages && navigator.languages.length
-                ? navigator.languages
-                : [navigator.language || "en"];
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MotoClubManager.App</title>
+  <meta name="description" content="Multi-Tenant Platform for Motorcycle Clubs, Ambassadors &amp; Riders." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MotoClubManager.App" />
+  <meta property="og:title" content="MotoClubManager.App" />
+  <meta property="og:description"
+    content="Discover motorcycle club events, curated GPX itineraries, verified Ambassadors, and club merchandising." />
+  <meta property="og:image" content="https://motoclubmanager.app/pwa-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = sessionStorage.getItem('mc_spa_redirect');
+        if (saved) {
+          sessionStorage.removeItem('mc_spa_redirect');
+          if (saved.charAt(0) === '/' && saved.charAt(1) !== '/') {
+            window.history.replaceState(null, '', saved);
+          }
+        }
+      } catch (e) { }
+      try {
+        if (window.location.pathname === '/') {
+          var params = new URLSearchParams(window.location.search);
+          var forceOpen = params.get('open') === '1';
+          var hasAuthIntent = params.has('auth') || params.has('reason');
+          var rawAuth = localStorage.getItem('pocketbase_auth');
+          var hasToken = false;
+          if (rawAuth) {
+            try {
+              var parsed = JSON.parse(rawAuth);
+              hasToken = Boolean(parsed && typeof parsed.token === 'string' && parsed.token.trim().length > 0);
+            } catch (e) { }
+          }
+          if (!forceOpen && !hasAuthIntent && !hasToken) {
+            window.location.replace('/site/');
+            return;
+          }
+        }
+      } catch (e) { }
+      try {
+        var mode = localStorage.getItem('mc_theme') || 'light';
+        var hour = new Date().getHours();
+        var isDark = mode === 'dark' || (mode === 'auto' && (hour >= 19 || hour < 7));
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#181C24' : '#FFFFFF');
+      } catch (e) { }
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/index-2P5Uu-Ke.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DI_vmb50.css">
+<link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
 
-            const isItalian = langs.some((lang) =>
-                lang.toLowerCase().startsWith("it")
-            );
-
-            const target = isItalian ? "index-it.html" : "index-en.html";
-            window.location.replace(target);
-        })();
-    </script>
-</head>
-
-<body>
-    <p>Redirecting... Choose language: <a href="index-it.html">Italiano</a> | <a href="index-en.html">English</a></p>
+<body
+  class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-club-accent/20">
+  <div id="root"></div>
 </body>
 
 </html>

@@ -1,6 +1,6 @@
-# Manuale Utente — MotoClubApp
+# Manuale Utente — MotoClubManager.App
 
-Benvenuto nel manuale ufficiale di **MotoClubApp**, la piattaforma multi-tenant dedicata ai Moto Club, agli Ambassador del mototurismo e ai motociclisti (*Rider*).
+Benvenuto nel manuale ufficiale di **MotoClubManager.App**, la piattaforma multi-tenant dedicata ai Moto Club, agli Ambassador del mototurismo e ai motociclisti (*Rider*).
 
 Questo documento descrive tutte le funzionalità disponibili nell'applicazione e spiega passo dopo passo come utilizzarle in base al proprio ruolo.
 
@@ -26,7 +26,7 @@ Questo documento descrive tutte le funzionalità disponibili nell'applicazione e
 
 ## 1. Panoramica e Ruoli della Piattaforma
 
-MotoClubApp centralizza in un'unica Progressive Web App (PWA) la gestione dei Moto Club, l'organizzazione dei motogiri, la condivisione di tracce GPX, il merchandising e la tessera digitale.
+MotoClubManager.App centralizza in un'unica Progressive Web App (PWA) la gestione dei Moto Club, l'organizzazione dei motogiri, la condivisione di tracce GPX, il merchandising e la tessera digitale.
 
 Le funzionalità visibili dipendono dal tuo ruolo nel contesto attivo:
 
@@ -88,17 +88,17 @@ L'interfaccia dell'app (`/app`) è organizzata in tre aree principali:
 
 ## 3. Installazione come App (PWA)
 
-MotoClubApp è una **Progressive Web App**: può essere installata sullo smartphone o sul computer senza passare dagli store tradizionali. L'installazione è fortemente consigliata e **obbligatoria su iPhone/iPad per ricevere le Notifiche Push**.
+MotoClubManager.App è una **Progressive Web App**: può essere installata sullo smartphone o sul computer senza passare dagli store tradizionali. L'installazione è fortemente consigliata e **obbligatoria su iPhone/iPad per ricevere le Notifiche Push**.
 
 * **iPhone / iPad (Safari, iOS 16.4+):**
-  1. Apri MotoClubApp in **Safari**.
+  1. Apri MotoClubManager.App in **Safari**.
   2. Tocca l'icona **Condividi** (quadrato con freccia verso l'alto).
   3. Seleziona **Aggiungi alla schermata Home** e conferma.
   4. Chiudi Safari e avvia l'app dall'icona creata nella schermata Home.
 * **Android (Chrome / Edge):**
   * Apri il menu del browser (`⋮`) e tocca **Installa app** (oppure **Aggiungi a schermata Home**).
 * **Desktop (Chrome / Edge):**
-  * Clicca sull'icona di installazione nella barra degli indirizzi del browser per aprire MotoClubApp come applicazione desktop dedicata.
+  * Clicca sull'icona di installazione nella barra degli indirizzi del browser per aprire MotoClubManager.App come applicazione desktop dedicata.
 
 ---
 

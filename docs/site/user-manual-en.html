@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Manual — MotoClub Ride&amp;Route</title>
+  <title>User Manual — MotoClubManager.App</title>
   <meta name="description"
-    content="Complete User Manual for MotoClubApp (MotoClub Ride&Route): guide to platform roles, GPX routes, events, digital membership cards, merchandise, web push notifications, and Coordinator & Ambassador tools." />
+    content="Complete User Manual for MotoClubManager.App: guide to platform roles, GPX routes, events, digital membership cards, merchandise, web push notifications, and Coordinator & Ambassador tools." />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <style>
     :root {
@@ -404,9 +404,9 @@
   <header>
     <div class="container nav-inner">
       <a href="./index-en.html" class="brand">
-        <img src="./MotoClub-Ride&Route.png" alt="MotoClub Ride&Route Logo" />
+        <img src="./MotoClub-Ride&Route.png" alt="MotoClubManager.App Logo" />
         <div class="brand-text">
-          <span>MotoClub Ride&amp;Route</span>
+          <span>MotoClubManager.App</span>
           <span class="brand-subtitle">Official User Manual</span>
         </div>
       </a>
@@ -417,7 +417,7 @@
         <a href="./user_manual-it.html" class="btn btn-outline">
           [Italiano]
         </a>
-        <a href="https://motoclub.prudenzano.org/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <a href="/?open=1" class="btn btn-primary">
           Open App &rarr;
         </a>
       </div>
@@ -427,7 +427,7 @@
   <main class="container">
     <div class="manual-hero">
       <span class="badge">User Documentation</span>
-      <h1><span>MotoClubApp</span> User Manual</h1>
+      <h1><span>MotoClubManager.App</span> User Manual</h1>
       <p>
         Complete guide to every feature of the platform: roles, navigation, profile and safety details, web push
         notifications, GPX routes, events with RSVPs and check-in, digital membership cards, club merchandise, and
@@ -461,7 +461,7 @@
         <section id="sec-1" class="doc-section">
           <h2><span class="sec-num">1.</span> Overview &amp; Platform Roles</h2>
           <p>
-            <strong>MotoClubApp</strong> brings Motorcycle Club logistics, group ride planning, curated GPX route
+            <strong>MotoClubManager.App</strong> brings Motorcycle Club logistics, group ride planning, curated GPX route
             sharing, club merchandise, and digital membership cards together in a single Progressive Web App (PWA).
             Available features depend on your role in the active context:
           </p>
@@ -478,37 +478,44 @@
                 <tr>
                   <td><strong>Guest</strong></td>
                   <td>Unauthenticated visitor</td>
-                  <td>Read-only access to public content (public clubs, public events, public routes, Ambassador showcases, teasers) and QR card verification (<code>/verify/:tokenId</code>).</td>
+                  <td>Read-only access to public content (public clubs, public events, public routes, Ambassador
+                    showcases, teasers) and QR card verification (<code>/verify/:tokenId</code>).</td>
                 </tr>
                 <tr>
                   <td><strong>Registered Rider</strong></td>
                   <td>Verified account user</td>
-                  <td>Manages Profile and Digital Garage, publishes public/private routes, joins public events, follows Clubs (<code>Follower</code>) and Ambassadors, requests club membership or new club creation.</td>
+                  <td>Manages Profile and Digital Garage, publishes public/private routes, joins public events, follows
+                    Clubs (<code>Follower</code>) and Ambassadors, requests club membership or new club creation.</td>
                 </tr>
                 <tr>
                   <td><strong>Follower</strong></td>
                   <td>User following a Club</td>
-                  <td>Receives club updates and sees teaser previews of members-only events without accessing internal details or restricted RSVPs.</td>
+                  <td>Receives club updates and sees teaser previews of members-only events without accessing internal
+                    details or restricted RSVPs.</td>
                 </tr>
                 <tr>
                   <td><strong>Member</strong></td>
                   <td>Official Club member</td>
-                  <td>Switches into <strong>Club Mode</strong>, accesses <code>Members_Only</code> events, club routes, Digital Membership Card with QR verification, and the Club Merchandise store.</td>
+                  <td>Switches into <strong>Club Mode</strong>, accesses <code>Members_Only</code> events, club routes,
+                    Digital Membership Card with QR verification, and the Club Merchandise store.</td>
                 </tr>
                 <tr>
                   <td><strong>Coordinator</strong></td>
                   <td>Club Administrator</td>
-                  <td>Approves/imports members, manages renewals, creates official events, runs meetup check-ins, manages merch orders, sends club broadcasts, and configures club settings.</td>
+                  <td>Approves/imports members, manages renewals, creates official events, runs meetup check-ins,
+                    manages merch orders, sends club broadcasts, and configures club settings.</td>
                 </tr>
                 <tr>
                   <td><strong>Ambassador</strong></td>
                   <td>Verified mototourism creator</td>
-                  <td>Publishes <strong>Premium</strong> routes, manages <strong>Bundles</strong>, and grants followers permanent access to protected GPX tracks.</td>
+                  <td>Publishes <strong>Premium</strong> routes, manages <strong>Bundles</strong>, and grants followers
+                    permanent access to protected GPX tracks.</td>
                 </tr>
                 <tr>
                   <td><strong>SuperAdmin</strong></td>
                   <td>Global platform admin</td>
-                  <td>Operates the <code>/superadmin</code> console: activates/suspends Clubs, approves Ambassadors, and governs the global motorcycle brands vocabulary.</td>
+                  <td>Operates the <code>/superadmin</code> console: activates/suspends Clubs, approves Ambassadors, and
+                    governs the global motorcycle brands vocabulary.</td>
                 </tr>
               </tbody>
             </table>
@@ -525,26 +532,44 @@
 
           <h3>Top Bar</h3>
           <ul>
-            <li><strong>Left Button (Operating Context):</strong> opens the left drawer to switch context (<em>Free Rider</em> or one of your <em>Clubs</em>).</li>
-            <li><strong>Center Title:</strong> shows the active context (<em>Free Rider</em>, <em>Guest</em>, or the selected <em>Club</em> name with its custom theme color).</li>
-            <li><strong>Right Button (Personal Account):</strong> opens the right drawer. Displays a <strong>red numeric badge</strong> for unread notifications and an <strong>amber dot</strong> when your profile or push notifications need attention.</li>
+            <li><strong>Left Button (Operating Context):</strong> opens the left drawer to switch context (<em>Free
+                Rider</em> or one of your <em>Clubs</em>).</li>
+            <li><strong>Center Title:</strong> shows the active context (<em>Free Rider</em>, <em>Guest</em>, or the
+              selected <em>Club</em> name with its custom theme color).</li>
+            <li><strong>Right Button (Personal Account):</strong> opens the right drawer. Displays a <strong>red numeric
+                badge</strong> for unread notifications and an <strong>amber dot</strong> when your profile or push
+              notifications need attention.</li>
           </ul>
 
           <h3>Bottom Navigation (4 Core Tabs)</h3>
           <ol>
-            <li><strong>Home:</strong> personalized overview, profile/push completeness alerts, upcoming events, featured routes, and Most Followed Club/Ambassador leaderboards.</li>
-            <li><strong>Routes:</strong> GPX tracks and routes repository (<code>Club</code>, <code>Public</code>, <code>Private</code>, <code>Mine</code>).</li>
-            <li><strong>Events:</strong> calendar of rides and rallies (<code>Club</code>, <code>Public</code>, <code>Registered</code>, <code>Mine</code>).</li>
-            <li><strong>Clubs:</strong> directory and search for active Motorcycle Clubs, membership requests, and new club creation.</li>
+            <li><strong>Home:</strong> personalized overview, profile/push completeness alerts, upcoming events,
+              featured routes, and Most Followed Club/Ambassador leaderboards.</li>
+            <li><strong>Routes:</strong> GPX tracks and routes repository (<code>Club</code>, <code>Public</code>,
+              <code>Private</code>, <code>Mine</code>).
+            </li>
+            <li><strong>Events:</strong> calendar of rides and rallies (<code>Club</code>, <code>Public</code>,
+              <code>Registered</code>, <code>Mine</code>).
+            </li>
+            <li><strong>Clubs:</strong> directory and search for active Motorcycle Clubs, membership requests, and new
+              club creation.</li>
           </ol>
 
           <h3>Left Drawer (<code>Operating Context</code>)</h3>
           <ul>
-            <li><strong>Switch Context:</strong> choose <strong>Use as Free Rider</strong> or any club in <code>My Clubs</code>.</li>
+            <li><strong>Switch Context:</strong> choose <strong>Use as Free Rider</strong> or any club in
+              <code>My Clubs</code>.
+            </li>
             <li><strong>Manage / Other Clubs:</strong> opens the club discovery and management view.</li>
-            <li><strong>Active Club Section</strong> <em>(Club Mode only)</em>: <strong>My Membership Card</strong> and <strong>Merchandise</strong>.</li>
-            <li><strong>Club Coordination</strong> <em>(Coordinators in Club Mode only)</em>: <strong>Member Requests &amp; Approvals</strong>, <strong>Merchandise Orders</strong>, <strong>Club Profile Settings</strong>, <strong>Broadcast to Members</strong>.</li>
-            <li><strong>Ambassador Community</strong> <em>(visible to all)</em>: <strong>Ambassador</strong> directory and, for approved Ambassadors, <strong>Bundles &amp; Followers Panel</strong>.</li>
+            <li><strong>Active Club Section</strong> <em>(Club Mode only)</em>: <strong>My Membership Card</strong> and
+              <strong>Merchandise</strong>.
+            </li>
+            <li><strong>Club Coordination</strong> <em>(Coordinators in Club Mode only)</em>: <strong>Member Requests
+                &amp; Approvals</strong>, <strong>Merchandise Orders</strong>, <strong>Club Profile Settings</strong>,
+              <strong>Broadcast to Members</strong>.
+            </li>
+            <li><strong>Ambassador Community</strong> <em>(visible to all)</em>: <strong>Ambassador</strong> directory
+              and, for approved Ambassadors, <strong>Bundles &amp; Followers Panel</strong>.</li>
           </ul>
 
           <h3>Right Drawer (<code>Personal Account</code>)</h3>
@@ -553,21 +578,28 @@
             <li><strong>Notifications</strong> (with unread counter)</li>
             <li><strong>Digital Garage</strong></li>
             <li><strong>My Merch Orders</strong> (cross-club personal order history)</li>
-            <li><strong>Language</strong> (<code>English</code> / <code>Italiano</code>), <strong>Sign Out</strong>, and <strong>Build Info</strong> at the bottom.</li>
+            <li><strong>Language</strong> (<code>English</code> / <code>Italiano</code>), <strong>Sign Out</strong>, and
+              <strong>Build Info</strong> at the bottom.
+            </li>
           </ul>
         </section>
 
         <section id="sec-3" class="doc-section">
           <h2><span class="sec-num">3.</span> Installing as an App (PWA)</h2>
           <p>
-            MotoClubApp is a <strong>Progressive Web App</strong>: you can install it directly on your phone or computer
+            MotoClubManager.App is a <strong>Progressive Web App</strong>: you can install it directly on your phone or computer
             without an app store. Installing is strongly recommended and <strong>required on iPhone/iPad to receive Web
-            Push Notifications</strong>.
+              Push Notifications</strong>.
           </p>
           <ul>
-            <li><strong>iPhone / iPad (Safari, iOS 16.4+):</strong> open MotoClubApp in <strong>Safari</strong> &rarr; tap <strong>Share</strong> &rarr; select <strong>Add to Home Screen</strong> &rarr; close Safari and launch the app from the new Home Screen icon.</li>
-            <li><strong>Android (Chrome / Edge):</strong> open the browser menu (<code>⋮</code>) &rarr; tap <strong>Install app</strong> (or <em>Add to Home screen</em>).</li>
-            <li><strong>Desktop (Chrome / Edge):</strong> click the install icon in the address bar to run MotoClubApp as a standalone desktop app.</li>
+            <li><strong>iPhone / iPad (Safari, iOS 16.4+):</strong> open MotoClubManager.App in <strong>Safari</strong> &rarr;
+              tap <strong>Share</strong> &rarr; select <strong>Add to Home Screen</strong> &rarr; close Safari and
+              launch the app from the new Home Screen icon.</li>
+            <li><strong>Android (Chrome / Edge):</strong> open the browser menu (<code>⋮</code>) &rarr; tap
+              <strong>Install app</strong> (or <em>Add to Home screen</em>).
+            </li>
+            <li><strong>Desktop (Chrome / Edge):</strong> click the install icon in the address bar to run MotoClubManager.App
+              as a standalone desktop app.</li>
           </ul>
         </section>
 
@@ -575,7 +607,8 @@
           <h2><span class="sec-num">4.</span> Sign In, Registration &amp; Account Security</h2>
           <h3>Guest Mode</h3>
           <p>
-            When opening the app, you can close the welcome modal to browse as a read-only <strong>Guest</strong>, or sign
+            When opening the app, you can close the welcome modal to browse as a read-only <strong>Guest</strong>, or
+            sign
             in right away.
           </p>
           <h3>Registration &amp; Email Verification</h3>
@@ -586,56 +619,76 @@
           </ol>
           <h3>Sign In &amp; Password Reset</h3>
           <ul>
-            <li>Use the <strong>eye icon</strong> inside the password field to <strong>show or hide</strong> your password while typing.</li>
-            <li>If you forgot your password (or were <strong>pre-provisioned directly by a Club</strong> and need to set your initial password), use <strong>Forgot Password</strong> to receive a reset link via email.</li>
+            <li>Use the <strong>eye icon</strong> inside the password field to <strong>show or hide</strong> your
+              password while typing.</li>
+            <li>If you forgot your password (or were <strong>pre-provisioned directly by a Club</strong> and need to set
+              your initial password), use <strong>Forgot Password</strong> to receive a reset link via email.</li>
           </ul>
         </section>
 
         <section id="sec-5" class="doc-section">
           <h2><span class="sec-num">5.</span> Personal Account: Profile, Push &amp; Garage</h2>
-          <p>Open <strong>Right Drawer &rarr; Rider Profile</strong> (or tap the completeness banner on <code>Home</code>).</p>
+          <p>Open <strong>Right Drawer &rarr; Rider Profile</strong> (or tap the completeness banner on
+            <code>Home</code>).
+          </p>
 
           <h3>5.1 Public Profile &amp; Showcase</h3>
           <ul>
             <li><strong>Display Name &amp; Avatar:</strong> shown in event rosters, routes, and community reviews.</li>
-            <li><strong>Public Showcase:</strong> Bio, Social Link, Website, and <strong>Operating Province</strong> (used for approximate distance calculations when GPS is off).</li>
-            <li><strong>Ambassador Application:</strong> apply for verified Ambassador status to publish Premium routes and Bundles (reviewed by SuperAdmin).</li>
+            <li><strong>Public Showcase:</strong> Bio, Social Link, Website, and <strong>Operating Province</strong>
+              (used for approximate distance calculations when GPS is off).</li>
+            <li><strong>Ambassador Application:</strong> apply for verified Ambassador status to publish Premium routes
+              and Bundles (reviewed by SuperAdmin).</li>
           </ul>
 
           <h3>5.2 Private Safety Details (PII)</h3>
-          <p>Strictly private: visible only to you and, for membership &amp; ride safety purposes, Coordinators of your active clubs.</p>
+          <p>Strictly private: visible only to you and, for membership &amp; ride safety purposes, Coordinators of your
+            active clubs.</p>
           <ul>
-            <li><strong>Mandatory Club Identity Fields:</strong> First Name, Last Name, Tax Code, Birth Date, and Birth Place.</li>
-            <li><strong>Safety &amp; Logistics:</strong> Phone, <strong>Experience Level</strong> (<code>Rookie</code>, <code>Rider</code>, <code>Master</code>, <code>Wild</code>), <strong>Emergency Contact (ICE)</strong>, <strong>Food Intolerances / Allergies</strong>.</li>
-            <li><strong>Preferences:</strong> <strong>Default Club</strong> at startup and <strong>Home Location</strong>.</li>
+            <li><strong>Mandatory Club Identity Fields:</strong> First Name, Last Name, Tax Code, Birth Date, and Birth
+              Place.</li>
+            <li><strong>Safety &amp; Logistics:</strong> Phone, <strong>Experience Level</strong> (<code>Rookie</code>,
+              <code>Rider</code>, <code>Master</code>, <code>Wild</code>), <strong>Emergency Contact (ICE)</strong>,
+              <strong>Food Intolerances / Allergies</strong>.
+            </li>
+            <li><strong>Preferences:</strong> <strong>Default Club</strong> at startup and <strong>Home
+                Location</strong>.</li>
           </ul>
           <div class="callout">
-            <strong>Important:</strong> You must complete your private identity details before requesting to join a Club. Once you are an active or pending member, civil identity fields are locked to preserve registry integrity.
+            <strong>Important:</strong> You must complete your private identity details before requesting to join a
+            Club. Once you are an active or pending member, civil identity fields are locked to preserve registry
+            integrity.
           </div>
 
           <h3>5.3 Completeness Indicators (<code>To complete</code>)</h3>
           <p>
-            If your Public Profile, Private Details, or <strong>Web Push Notifications</strong> are incomplete or inactive,
+            If your Public Profile, Private Details, or <strong>Web Push Notifications</strong> are incomplete or
+            inactive,
             the app displays the amber dot in the TopBar, the <code>To complete</code> badge in the Right Drawer, and
             quick-jump shortcuts on <code>Home</code>.
           </p>
 
           <h3>5.4 Web Push Notifications &amp; Notification Center</h3>
           <p>
-            In the <strong>Web Push Notifications</strong> section of your Profile, tap <strong>Enable Push Notifications</strong>
+            In the <strong>Web Push Notifications</strong> section of your Profile, tap <strong>Enable Push
+              Notifications</strong>
             and choose which categories trigger device push alerts (<em>Urgent Club Broadcasts</em>, <em>Normal Club
-            Broadcasts</em>, <em>Personal Messages</em>, <em>Event Reminders</em>, <em>Membership &amp; Card Status</em>,
+              Broadcasts</em>, <em>Personal Messages</em>, <em>Event Reminders</em>, <em>Membership &amp; Card
+              Status</em>,
             <em>Merchandise In Stock</em>).
           </p>
           <p>
-            All notifications always remain available in the <strong>Notification Center</strong> (<strong>Right Drawer &rarr; Notifications</strong>),
+            All notifications always remain available in the <strong>Notification Center</strong> (<strong>Right Drawer
+              &rarr; Notifications</strong>),
             with <em>All / Unread</em> filtering, deep-link opening, and automatic expiration.
           </p>
 
           <h3>5.5 Digital Garage</h3>
           <p>
-            In <strong>Right Drawer &rarr; Digital Garage</strong>, add, edit, or remove your motorcycles (official Brand
-            or <code>Other</code>, Model, Year). You can pick a bike from your Garage when RSVPing to events (required for
+            In <strong>Right Drawer &rarr; Digital Garage</strong>, add, edit, or remove your motorcycles (official
+            Brand
+            or <code>Other</code>, Model, Year). You can pick a bike from your Garage when RSVPing to events (required
+            for
             <code>Brand_Only</code> events).
           </p>
         </section>
@@ -644,21 +697,25 @@
           <h2><span class="sec-num">6.</span> Home, Geolocation &amp; Maps Navigation</h2>
           <h3>What's on Home</h3>
           <ul>
-            <li><strong>Completeness Status:</strong> quick checklist for Public Profile, Private Details, and Push Notifications.</li>
+            <li><strong>Completeness Status:</strong> quick checklist for Public Profile, Private Details, and Push
+              Notifications.</li>
             <li><strong>Upcoming Events &amp; Featured Routes:</strong> curated preview for your active context.</li>
-            <li><strong>Community Leaderboards:</strong> <strong>Most Followed Clubs</strong>, <strong>Most Followed Ambassadors</strong>, and <strong>Ambassador of the Month</strong>.</li>
+            <li><strong>Community Leaderboards:</strong> <strong>Most Followed Clubs</strong>, <strong>Most Followed
+                Ambassadors</strong>, and <strong>Ambassador of the Month</strong>.</li>
           </ul>
           <h3>GPS Location &amp; Approximate Distance</h3>
           <p>
             To respect privacy and iOS/Safari policies, the app does not trigger automatic background GPS prompts: tap
             <strong>Use my location</strong> (or <strong>Refresh GPS</strong>) whenever you want to use live GPS.
-            Otherwise, distances fall back to your <strong>Operating Province</strong>, <strong>Home Location</strong>, or
+            Otherwise, distances fall back to your <strong>Operating Province</strong>, <strong>Home Location</strong>,
+            or
             the Club headquarters (for Follower teasers). If blocked (<code>Location blocked</code>), re-enable location
             access in your browser or iOS settings.
           </p>
           <h3>Opening Navigation (<code>Open in Maps</code>)</h3>
           <ul>
-            <li><strong>iPhone / iPad (iOS/iPadOS):</strong> opens <strong>Apple Maps</strong> (<code>maps.apple.com</code>).</li>
+            <li><strong>iPhone / iPad (iOS/iPadOS):</strong> opens <strong>Apple Maps</strong>
+              (<code>maps.apple.com</code>).</li>
             <li><strong>Android:</strong> opens the native maps app chooser (<code>geo:</code>).</li>
             <li><strong>Desktop:</strong> opens <strong>Google Maps</strong> in the browser.</li>
           </ul>
@@ -666,7 +723,9 @@
 
         <section id="sec-7" class="doc-section">
           <h2><span class="sec-num">7.</span> Routes &amp; GPX Repository</h2>
-          <p>In the <strong>Routes</strong> tab you can browse <code>Club</code>, <code>Public</code>, <code>Private</code>, and <code>Mine</code> tabs.</p>
+          <p>In the <strong>Routes</strong> tab you can browse <code>Club</code>, <code>Public</code>,
+            <code>Private</code>, and <code>Mine</code> tabs.
+          </p>
           <h3>Difficulty Levels</h3>
           <ul>
             <li><strong>Rookie (Touristic):</strong> relaxed routes under 150–200 km.</li>
@@ -676,12 +735,20 @@
           </ul>
           <h3>Creating &amp; Detail Actions</h3>
           <ul>
-            <li><strong>Create Route (<code>+</code>):</strong> set title, summary, Markdown description, starting point, distance, difficulty, scope (<code>Private</code>, <code>Club</code>, <code>Public</code>, or <code>Premium</code> for Ambassadors), <code>.gpx</code> file, photo/map cover, and optional external website link.</li>
-            <li><strong>Download GPX:</strong> token-protected <code>.gpx</code> download for OsmAnd+, Garmin, or TomTom (requires sign-in).</li>
-            <li><strong>Open Original Website:</strong> opens the external source website linked to the route (when provided).</li>
-            <li><strong>Use for my Club (Forking):</strong> Coordinators can clone a public route into their Club while preserving author attribution.</li>
+            <li><strong>Create Route (<code>+</code>):</strong> set title, summary, Markdown description, starting
+              point, distance, difficulty, scope (<code>Private</code>, <code>Club</code>, <code>Public</code>, or
+              <code>Premium</code> for Ambassadors), <code>.gpx</code> file, photo/map cover, and optional external
+              website link.
+            </li>
+            <li><strong>Download GPX:</strong> token-protected <code>.gpx</code> download for OsmAnd+, Garmin, or TomTom
+              (requires sign-in).</li>
+            <li><strong>Open Original Website:</strong> opens the external source website linked to the route (when
+              provided).</li>
+            <li><strong>Use for my Club (Forking):</strong> Coordinators can clone a public route into their Club while
+              preserving author attribution.</li>
             <li><strong>Create Event from Route:</strong> immediately create a new event linked to the track.</li>
-            <li><strong>Reviews &amp; Sharing:</strong> rate with stars, perceived difficulty, and comments; share direct links.</li>
+            <li><strong>Reviews &amp; Sharing:</strong> rate with stars, perceived difficulty, and comments; share
+              direct links.</li>
           </ul>
         </section>
 
@@ -690,24 +757,32 @@
           <h3>Event Visibility Tiers</h3>
           <ul>
             <li><strong>Public:</strong> visible to everyone (including Guests and Free Riders).</li>
-            <li><strong>Members Only (<code>Members_Only</code>):</strong> full details for active club members; <strong>Followers</strong> see a <strong>Teaser</strong> (title, date, distance from Club HQ).</li>
-            <li><strong>Brand Only (<code>Brand_Only</code>):</strong> requires selecting a matching brand motorcycle from your Garage.</li>
-            <li><strong>Coordinators Only (<code>Coordinators_Only</code>):</strong> internal organizational events visible only to Club Coordinators.</li>
+            <li><strong>Members Only (<code>Members_Only</code>):</strong> full details for active club members;
+              <strong>Followers</strong> see a <strong>Teaser</strong> (title, date, distance from Club HQ).
+            </li>
+            <li><strong>Brand Only (<code>Brand_Only</code>):</strong> requires selecting a matching brand motorcycle
+              from your Garage.</li>
+            <li><strong>Coordinators Only (<code>Coordinators_Only</code>):</strong> internal organizational events
+              visible only to Club Coordinators.</li>
           </ul>
           <h3>Joining an Event (RSVP)</h3>
           <ol>
             <li>Open the event and tap <strong>Join / Manage RSVP</strong>.</li>
             <li>Select <strong>Confirmed</strong>, <strong>Maybe</strong>, or <strong>Withdrawn</strong>.</li>
             <li>Choose your <strong>Garage bike</strong>, passenger, lunch, overnight options, and notes.</li>
-            <li><strong>Difficulty Warning:</strong> if the event difficulty exceeds your profile experience level, a safety warning is shown before confirming.</li>
-            <li><strong>Automatic Waitlist:</strong> when capacity is reached, new RSVPs enter the waitlist and are automatically promoted in FIFO order if a confirmed rider withdraws.</li>
+            <li><strong>Difficulty Warning:</strong> if the event difficulty exceeds your profile experience level, a
+              safety warning is shown before confirming.</li>
+            <li><strong>Automatic Waitlist:</strong> when capacity is reached, new RSVPs enter the waitlist and are
+              automatically promoted in FIFO order if a confirmed rider withdraws.</li>
             <li><strong>Add to Calendar:</strong> export the event to your device calendar.</li>
           </ol>
           <h3>Meetup Check-In (Coordinators)</h3>
           <p>
             When an event is <strong>Open</strong>, Coordinators see the live <strong>Logistics Summary</strong> (bikes,
-            passengers, lunches, overnights, check-ins), filter attendees (<em>Confirmed</em>, <em>Missing Check-in</em>,
-            <em>Checked In</em>), mark arrivals with <strong>Check-in</strong>, use <strong>Quick Call</strong> (rider or
+            passengers, lunches, overnights, check-ins), filter attendees (<em>Confirmed</em>, <em>Missing
+              Check-in</em>,
+            <em>Checked In</em>), mark arrivals with <strong>Check-in</strong>, use <strong>Quick Call</strong> (rider
+            or
             ICE contact) for latecomers, and hand over club merchandise orders on-site.
           </p>
         </section>
@@ -716,33 +791,48 @@
           <h2><span class="sec-num">9.</span> Clubs, Context Switching &amp; Digital Card</h2>
           <h3>Discovering, Following, or Joining</h3>
           <ul>
-            <li><strong>Follow Club (<code>Follower</code>):</strong> when enabled by the club, follow with one tap to receive updates and see members-only event teasers.</li>
-            <li><strong>Request to Join (<code>Member</code>):</strong> requires completed private identity details; stays <em>Pending</em> until approved by a Coordinator (cancellable anytime).</li>
-            <li><strong>Request New Club:</strong> from the <strong>Clubs</strong> tab, tap <strong>Request New Club</strong> to submit a new Motorcycle Club (requires completed <strong>Private Safety Details</strong> civil identity fields in your Rider Profile).
+            <li><strong>Follow Club (<code>Follower</code>):</strong> when enabled by the club, follow with one tap to
+              receive updates and see members-only event teasers.</li>
+            <li><strong>Request to Join (<code>Member</code>):</strong> requires completed private identity details;
+              stays <em>Pending</em> until approved by a Coordinator (cancellable anytime).</li>
+            <li><strong>Request New Club:</strong> from the <strong>Clubs</strong> tab, tap <strong>Request New
+                Club</strong> to submit a new Motorcycle Club (requires completed <strong>Private Safety
+                Details</strong> civil identity fields in your Rider Profile).
               <ul>
                 <li><strong>Club Name</strong> <em>(required)</em>: official name of the Motorcycle Club.</li>
                 <li><strong>Subtitle / Motto</strong> <em>(optional)</em>: short tagline or local chapter name.</li>
-                <li><strong>Physical Headquarters / Club Address</strong> <em>(optional, recommended)</em>: address or city with geographic autocomplete (coordinates for distance and maps).</li>
-                <li><strong>Club Manifesto, Bio &amp; Rules</strong> <em>(optional)</em>: description of club activities, spirit, and rules.</li>
-                <li><strong>Reference Brand Color</strong> <em>(optional, default <code>#eab308</code>)</em> and <strong>Club Emblem / Logo</strong> <em>(optional, image file)</em>.</li>
-                <li><strong>Visibility toggles:</strong> <em>Club visible in public directory</em> (enabled by default) and <em>Allow non-member riders to Follow this club</em> (Follower mode &amp; Teasers).</li>
-                <li><strong>Activation:</strong> you are registered as a <strong>Coordinator</strong> awaiting <strong>SuperAdmin</strong> approval; once active, you can also configure website URL, annual fee, and renewal grace period.</li>
+                <li><strong>Physical Headquarters / Club Address</strong> <em>(optional, recommended)</em>: address or
+                  city with geographic autocomplete (coordinates for distance and maps).</li>
+                <li><strong>Club Manifesto, Bio &amp; Rules</strong> <em>(optional)</em>: description of club
+                  activities, spirit, and rules.</li>
+                <li><strong>Reference Brand Color</strong> <em>(optional, default <code>#eab308</code>)</em> and
+                  <strong>Club Emblem / Logo</strong> <em>(optional, image file)</em>.
+                </li>
+                <li><strong>Visibility toggles:</strong> <em>Club visible in public directory</em> (enabled by default)
+                  and <em>Allow non-member riders to Follow this club</em> (Follower mode &amp; Teasers).</li>
+                <li><strong>Activation:</strong> you are registered as a <strong>Coordinator</strong> awaiting
+                  <strong>SuperAdmin</strong> approval; once active, you can also configure website URL, annual fee, and
+                  renewal grace period.
+                </li>
               </ul>
             </li>
-            <li><strong>Share Club:</strong> direct permalink (<code>/app/clubs/:clubId</code>) and scannable <strong>Club QR Code</strong>.</li>
+            <li><strong>Share Club:</strong> direct permalink (<code>/app/clubs/:clubId</code>) and scannable
+              <strong>Club QR Code</strong>.
+            </li>
           </ul>
           <h3>Free Rider Mode vs Club Mode</h3>
           <p>
             From the <strong>Left Drawer (<code>Operating Context</code>)</strong>, switch between <strong>Use as Free
-            Rider</strong> and any of your active Clubs to apply the club's theme and unlock internal events, routes,
+              Rider</strong> and any of your active Clubs to apply the club's theme and unlock internal events, routes,
             membership card, and merchandise.
           </p>
           <h3>My Membership Card</h3>
           <p>
             In Club Mode, open <strong>Left Drawer &rarr; My Membership Card</strong> to view your member number, role
-            title, validity year, and effective status (<code>Active</code>, <code>In_Grace</code>, <code>Expired</code>,
+            title, validity year, and effective status (<code>Active</code>, <code>In_Grace</code>,
+            <code>Expired</code>,
             <code>Pending</code>, <code>Suspended</code>). Active and In-Grace members get a <strong>60-minute temporary
-            QR Code</strong> (regenerable) verifiable without login at <code>/verify/:tokenId</code>.
+              QR Code</strong> (regenerable) verifiable without login at <code>/verify/:tokenId</code>.
           </p>
         </section>
 
@@ -750,28 +840,46 @@
           <h2><span class="sec-num">10.</span> Club Coordinator Tools</h2>
           <p>Available in <strong>Left Drawer &rarr; Club Coordination</strong> while in Club Mode:</p>
           <ul>
-            <li><strong>Member Requests &amp; Approvals:</strong> approve/reject requests, assign member numbers and role titles, record annual renewals, inspect member safety/ICE details, filter unverified accounts and <strong>resend invite</strong>, add single members or run <strong>bulk import</strong> (<code>.xlsx</code>, <code>.csv</code>, or paste with live validation), and export the roster to <code>.csv</code>.</li>
-            <li><strong>Club Profile Settings:</strong> configure name, logo, theme color, HQ address, province, website, annual fee, renewal grace cutoff, and Follower mode.</li>
-            <li><strong>Broadcast to Members:</strong> send <strong>Normal</strong> or <strong>Urgent</strong> notifications to all <em>Active</em> and <em>In-Grace</em> official members (Followers excluded), with optional event deep link and automatic expiration (7/30 days or custom).</li>
+            <li><strong>Member Requests &amp; Approvals:</strong> approve/reject requests, assign member numbers and
+              role titles, record annual renewals, inspect member safety/ICE details, filter unverified accounts and
+              <strong>resend invite</strong>, add single members or run <strong>bulk import</strong>
+              (<code>.xlsx</code>, <code>.csv</code>, or paste with live validation), and export the roster to
+              <code>.csv</code>.
+            </li>
+            <li><strong>Club Profile Settings:</strong> configure name, logo, theme color, HQ address, province,
+              website, annual fee, renewal grace cutoff, and Follower mode.</li>
+            <li><strong>Broadcast to Members:</strong> send <strong>Normal</strong> or <strong>Urgent</strong>
+              notifications to all <em>Active</em> and <em>In-Grace</em> official members (Followers excluded), with
+              optional event deep link and automatic expiration (7/30 days or custom).</li>
           </ul>
         </section>
 
         <section id="sec-11" class="doc-section">
           <h2><span class="sec-num">11.</span> Club Merchandise</h2>
           <ul>
-            <li><strong>For Members (<code>Left Drawer &rarr; Merchandise</code>):</strong> browse the club catalog, pick size/variant and custom fields, and reserve items without online payment.</li>
-            <li><strong>Personal History (<code>Right Drawer &rarr; My Merch Orders</code>):</strong> track all your orders across clubs.</li>
-            <li><strong>For Coordinators (<code>Left Drawer &rarr; Merchandise Orders</code>):</strong> manage catalog items, update order statuses (including bulk updates), export to <code>.xlsx</code>, and mark items delivered during event check-ins.</li>
+            <li><strong>For Members (<code>Left Drawer &rarr; Merchandise</code>):</strong> browse the club catalog,
+              pick size/variant and custom fields, and reserve items without online payment.</li>
+            <li><strong>Personal History (<code>Right Drawer &rarr; My Merch Orders</code>):</strong> track all your
+              orders across clubs.</li>
+            <li><strong>For Coordinators (<code>Left Drawer &rarr; Merchandise Orders</code>):</strong> manage catalog
+              items, update order statuses (including bulk updates), export to <code>.xlsx</code>, and mark items
+              delivered during event check-ins.</li>
           </ul>
         </section>
 
         <section id="sec-12" class="doc-section">
           <h2><span class="sec-num">12.</span> Ambassadors, Bundles &amp; Premium Routes</h2>
           <ul>
-            <li><strong>Ambassador Directory (<code>Left Drawer &rarr; Ambassador</code>):</strong> browse verified Ambassadors and see the <strong>Ambassador of the Month</strong>.</li>
-            <li><strong>Ambassador Showcase:</strong> bio, social/website links, Follower/Supporter counters, <strong>Follow</strong> button, public routes, and previews of <strong>Premium Routes</strong> and <strong>Bundles</strong>.</li>
-            <li><strong>Premium Routes:</strong> display a public teaser; full GPX download and technical details unlock for authorized riders (who earn the <strong>Supporter</strong> badge on reviews).</li>
-            <li><strong>Bundles &amp; Followers Panel:</strong> for approved Ambassadors to create curated Bundles and grant permanent access to their Followers.</li>
+            <li><strong>Ambassador Directory (<code>Left Drawer &rarr; Ambassador</code>):</strong> browse verified
+              Ambassadors and see the <strong>Ambassador of the Month</strong>.</li>
+            <li><strong>Ambassador Showcase:</strong> bio, social/website links, Follower/Supporter counters,
+              <strong>Follow</strong> button, public routes, and previews of <strong>Premium Routes</strong> and
+              <strong>Bundles</strong>.
+            </li>
+            <li><strong>Premium Routes:</strong> display a public teaser; full GPX download and technical details unlock
+              for authorized riders (who earn the <strong>Supporter</strong> badge on reviews).</li>
+            <li><strong>Bundles &amp; Followers Panel:</strong> for approved Ambassadors to create curated Bundles and
+              grant permanent access to their Followers.</li>
           </ul>
         </section>
 
@@ -792,14 +900,14 @@
     <div class="container">
       <div class="footer-links">
         <a href="./index-en.html">Documentation Home</a>
-        <a href="https://motoclub.prudenzano.org/" target="_blank" rel="noopener noreferrer">
-          Live App (motoclub.prudenzano.org)
+        <a href="/?open=1">
+          Live App (motoclubmanager.app)
         </a>
-        <a href="https://github.com/wolfsolver/motoclub-ride-n-route" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/wolfsolver/motoclubmanager" target="_blank" rel="noopener noreferrer">
           GitHub Repo
         </a>
       </div>
-      <p>MotoClub Ride&amp;Route &mdash; Built for Motorcycle Clubs, Ambassadors, and Riders.</p>
+      <p>MotoClubManager.App &mdash; Built for Motorcycle Clubs, Ambassadors, and Riders.</p>
     </div>
   </footer>
 </body>

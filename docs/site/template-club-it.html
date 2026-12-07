@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>Template di Accordo Club — MotoClubManager.App</title>
+  <meta name="description"
+    content="Template di Accordo pubblico per Gestione Dati e Registro Soci in fase di onboarding dei Moto Club sulla piattaforma MotoClubManager.App." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('mc_theme') || 'light';
+        var hour = new Date().getHours();
+        var isDark = mode === 'dark' || (mode === 'auto' && (hour >= 19 || hour < 7));
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#181C24' : '#FFFFFF');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --club-accent: #C2410C;
+      --bg: #F3F5F8;
+      --on-bg: #0F172A;
+      --surface: #FFFFFF;
+      --surface-subtle: #E8EDF3;
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+      --outline: #DCE2EC;
+      --primary: #9B2F00;
+      --on-primary: #FFFFFF;
+      --primary-container: #FFEDE8;
+      --on-primary-container: #5D1800;
+      --warning-bg: rgba(180, 83, 9, 0.10);
+      --warning-border: rgba(180, 83, 9, 0.30);
+      --warning-text: #92400E;
+    }
+
+    html.dark {
+      --bg: #0F1115;
+      --on-bg: #F8FAFC;
+      --surface: #181C24;
+      --surface-subtle: #202531;
+      --on-surface: #F8FAFC;
+      --on-surface-variant: #94A3B8;
+      --outline: #262C3A;
+      --primary: #FF8B64;
+      --on-primary: #390C00;
+      --primary-container: #5D1800;
+      --on-primary-container: #FFDBD0;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: rgba(245, 158, 11, 0.35);
+      --warning-text: #FDE68A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--on-bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+      font-family: "Material Symbols Outlined";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--surface);
+      border-bottom: 2px solid var(--club-accent);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+
+    .brand-title {
+      font-family: "Jost", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--outline);
+    }
+
+    .lang-switch a {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+    }
+
+    .lang-switch a.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--outline);
+      background-color: var(--surface-subtle);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      opacity: 0.85;
+    }
+
+    .app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .app-btn:hover {
+      text-decoration: none;
+      opacity: 0.92;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-card {
+      background-color: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .version-pill {
+      font-family: "Source Code Pro", monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--outline);
+      color: var(--on-surface-variant);
+    }
+
+    h1 {
+      font-family: "Jost", sans-serif;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--on-surface);
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--on-surface-variant);
+    }
+
+    .section-card {
+      background-color: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: "Jost", sans-serif;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--on-surface-variant);
+    }
+
+    strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul li,
+    ol li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--on-surface-variant);
+    }
+
+    ul li::before,
+    ol li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--club-accent);
+    }
+
+    code {
+      font-family: "Source Code Pro", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .notice-box {
+      background-color: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--outline);
+      background-color: var(--surface);
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .brand-title {
+        font-size: 14px;
+      }
+
+      .hero-card,
+      .section-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/app">
+        <img src="/favicon.svg" alt="MotoClubManager.App" />
+        <span class="brand-title">MotoClubManager.App</span>
+      </a>
+      <div class="topbar-actions">
+        <nav class="lang-switch" aria-label="Lingua documento">
+          <a href="/template-club/it" class="active" aria-current="page">IT</a>
+          <a href="/template-club/en">EN</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="icon-btn" title="Cambia tema" aria-label="Cambia tema">
+          <span id="theme-icon" class="material-symbols-outlined">contrast</span>
+        </button>
+        <a class="app-btn" href="/app">
+          <span class="material-symbols-outlined" style="font-size:16px">two_wheeler</span>
+          <span>Apri App</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-card">
+      <div class="badge-row">
+        <span class="badge">
+          <span class="material-symbols-outlined" style="font-size:16px">handshake</span>
+          Onboarding Club &amp; ASD
+        </span>
+        <span class="version-pill">Template v1.0 (2026-12-01)</span>
+      </div>
+      <h1>Template di Accordo — Gestione Dati e Registro Soci (Onboarding Club)</h1>
+      <p class="lead">
+        <strong>Documento modello pubblico</strong> — <em>Destinato alla pubblicazione pubblica come riferimento per i
+          Club (associazioni / ASD) in fase di adesione alla piattaforma.</em>
+      </p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-icon"><span class="material-symbols-outlined">domain</span></span>
+        <h2>1. Oggetto e perimetro della piattaforma</h2>
+      </div>
+      <p>
+        Il presente accordo disciplina l'utilizzo della piattaforma da parte del <strong>Club</strong> (soggetto
+        giuridico autonomo, quale associazione o ASD) con riferimento alla visualizzazione dei dati dei propri soci,
+        alla gestione e stampa/esportazione del <strong>registro soci</strong> e all'eventuale utilizzo della
+        piattaforma come facilitatore per ordini di merchandising.
+      </p>
+      <p>Resta inteso che:</p>
+      <ul>
+        <li>La piattaforma fornisce un servizio tecnologico localizzato in <strong>Italia</strong> e <strong>non
+            gestisce</strong> l'adesione associativa formale né la gestione economica (quote, pagamenti, incassi,
+          rimborsi e relative responsabilità), che avvengono all'esterno della piattaforma.</li>
+        <li>Per quanto riguarda gli ordini di materiali di merchandising, la piattaforma agisce unicamente come
+          <strong>contenitore e semplificatore tecnico</strong> dell'ordine, senza gestire alcun pagamento e senza alcuna
+          responsabilità contrattuale, fiscale o commerciale su pagamenti, forniture, spedizioni o rapporti esterni.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-icon"><span class="material-symbols-outlined">admin_panel_settings</span></span>
+        <h2>2. Autonomia giuridica del Club e nomina dei Coordinatori</h2>
+      </div>
+      <ul>
+        <li><strong>Club come titolare autonomo:</strong> Il Club dichiara di essere un soggetto giuridico autonomo (ad
+          esempio associazione o ASD) e di operare come <strong>titolare autonomo</strong> del trattamento per le proprie
+          finalità associative e organizzative (gestione soci, registro soci, coperture assicurative, raduni, attività
+          sul territorio ed eventuali ordini/consegne di competenza).</li>
+        <li><strong>Nomina e gestione dei Coordinatori:</strong> Il Club nomina e gestisce autonomamente i propri
+          <strong>Coordinatori</strong> e si impegna a mantenere aggiornato lo stato dei soci sulla piattaforma affinché
+          l'accesso ai dati personali resti limitato ai soli soci attivi del Club.</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-icon"><span class="material-symbols-outlined">visibility</span></span>
+        <h2>3. Visibilità dei dati personali e cessazione del rapporto associativo</h2>
+      </div>
+      <ul>
+        <li>I Coordinatori nominati dal Club possono visualizzare i dati personali degli utenti (nome, cognome, data e
+          luogo di nascita, Codice Fiscale, numero di cellulare e contatti <strong>ICE</strong> opzionali — Alias e
+          numero di telefono) <strong>esclusivamente</strong> qualora l'utente risulti <strong>socio</strong> del Club
+          sulla piattaforma (mai per i soli <em>Follower</em>) e previo consenso/autorizzazione dell'utente alla lettura
+          da parte del Club (<code>CLUB_DATA_READ_AUTH</code>).</li>
+        <li>Qualora un socio esca dal Club o perda la qualifica di socio sulla piattaforma, l'accesso diretto
+          all'anagrafica aggiornata sulla piattaforma viene interrotto.</li>
+        <li>Il Club può conservare copie già esportate o stampate nel proprio registro soci per proprie finalità
+          amministrative e associative, assumendo piena responsabilità su tale conservazione e sul rispetto del GDPR.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-icon"><span class="material-symbols-outlined">verified_user</span></span>
+        <h2>4. Impegni del Club sul trattamento e sulla sicurezza</h2>
+      </div>
+      <p>Con la sottoscrizione del presente accordo, il Club si impegna a:</p>
+      <ol>
+        <li><strong>Finalità lecite e limitate:</strong> utilizzare i dati visibili in piattaforma o estratti tramite il
+          registro soci esclusivamente per finalità associative, amministrative e organizzative del Club, evitando
+          qualsiasi uso improprio o cessione non autorizzata a terzi.</li>
+        <li><strong>Sicurezza di export e stampe:</strong> custodire file esportati, stampe del registro soci e
+          dispositivi dei Coordinatori con misure di sicurezza adeguate a prevenire accessi non autorizzati o perdite di
+          dati.</li>
+        <li><strong>Trasparenza verso i soci:</strong> fornire ai propri soci le informazioni dovute in qualità di
+          titolare autonomo per i trattamenti svolti nella sfera del Club e conformarsi al GDPR e alla normativa
+          italiana applicabile.</li>
+      </ol>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-icon"><span class="material-symbols-outlined">balance</span></span>
+        <h2>5. Manleva e responsabilità sulle attività del Club</h2>
+      </div>
+      <p>
+        Il Club resta l'unico responsabile delle proprie attività associative, eventi, raduni, itinerari proposti,
+        adempimenti normativi/assicurativi e della condotta dei propri Coordinatori e partecipanti, inclusi gli aspetti
+        legati alla circolazione stradale e all'uso in moto, manlevando la piattaforma da pretese o responsabilità
+        derivanti da tali attività nei limiti consentiti dalla legge.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-icon"><span class="material-symbols-outlined">edit_document</span></span>
+        <h2>6. Sottoscrizione (da compilare all'onboarding)</h2>
+      </div>
+      <ul>
+        <li><strong>Denominazione del Club:</strong> <code>[Inserire denominazione]</code></li>
+        <li><strong>Forma giuridica / C.F. / P.IVA:</strong> <code>[Inserire dati]</code></li>
+        <li><strong>Sede legale:</strong> <code>[Inserire indirizzo]</code></li>
+        <li><strong>Legale rappresentante / Referente:</strong> <code>[Inserire nome e cognome]</code></li>
+        <li><strong>Data e firma:</strong> <code>[Inserire data e firma]</code></li>
+      </ul>
+    </section>
+
+    <div class="notice-box" role="note">
+      <span class="material-symbols-outlined" style="font-size:18px;margin-top:2px">info</span>
+      <span><em>Nota: questo è un template pubblico di riferimento; i campi tra parentesi quadre e le clausole finali
+          vanno personalizzati e validati con il supporto di un consulente legale prima dell'uso operativo.</em></span>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>MotoClubManager.App — Infrastruttura dati in Italia (GDPR)</span>
+      <div class="footer-links">
+        <a href="/privacy/it">Informativa Privacy</a>
+        <a href="/docs/index-it.html">Presentazione</a>
+        <a href="/app">Vai all'App</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      function syncIcon() {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var nextDark = !document.documentElement.classList.contains('dark');
+          document.documentElement.classList.toggle('dark', nextDark);
+          document.documentElement.style.colorScheme = nextDark ? 'dark' : 'light';
+          try {
+            localStorage.setItem('mc_theme', nextDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
