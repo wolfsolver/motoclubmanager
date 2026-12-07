@@ -1,37 +1,82 @@
-# <img src="docs/MotoClub-Ride&Route.png" alt="MotoClub Ride&Route Logo" width="48" valign="middle" /> MotoClub Ride&Route 🏍️
+# <img src="docs/site/motoclubmanager-logo.png" alt="MotoClubManager.App Logo" width="48" valign="middle" /> MotoClubManager.App 🏍️
 
 > The ultimate B2B2C Multi-Tenant platform for Motorcycle Clubs, Ambassadors, and Riders. 
 > Bridging the gap between club logistics (like *Spond*) and the riding experience (like *Rever*).
 
 <p align="center">
-  <img src="docs/infographic-motoclub-ride-n-route-small-en.png" alt="MotoClub Ride&Route Infographic" width="100%" />
+  <img src="docs/site/infographic-motoclubmanager-en.jpg" alt="MotoClubManager.App Infographic" width="100%" />
 </p>
 
 ## 📖 Project Overview
-**MotoClub Ride&Route** is a comprehensive, multi-tenant platform designed to solve the logistical nightmares of motorcycle club organizers, empower Moto-tourism Ambassadors to publish their curated routes and improve their visibility, and provide an easy way for all motorcyclists to manage their club memberships, discover beautiful itineraries, and participate in events. From streamlining club memberships and events, to offering riders a personal digital garage and a global repository of community-rated itineraries, it serves as the ultimate hub for the mototourism ecosystem.
 
-Born from the real-world needs of **Riders Club Ryu (Royal Enfield Milano Nord)**, this platform eliminates the chaos of WhatsApp groups, spreadsheets, and scattered GPX files. 
+**MotoClubManager.App** is a comprehensive, multi-tenant Progressive Web App (PWA) designed to solve the logistical nightmares of motorcycle club organizers, empower Moto-tourism Ambassadors to publish and monetize curated routes, and give motorcyclists a unified hub to manage club memberships, discover community-rated GPX itineraries, and join events.
+
+Born from the real-world needs of **Riders Club Ryu (Royal Enfield Milano Nord)**, it eliminates the chaos of WhatsApp groups, manual spreadsheets, and scattered GPX files.
 
 ### 🎯 Unique Selling Proposition
-- **For Clubs:** Member management, membership fees, registrations and renewals, event management and fee collection, automated RSVPs, waitlists, restaurant headcounts, merch distribution, and pre-ride check-ins. Includes audience building via "Follower" mode (teaser events for non-members). Planned also real-time group tracking (SOS, rubber-band alerts).
 
-- **For Ambassadors:** Dedicated and verified VIP profiles for motorcycle tourism professionals to publish curated itineraries. In future will include a built-in marketplace for Premium routes with flexible pricing models (single purchase, subscription, or lifetime access) and a revenue-sharing system, allowing creators to build their community and earn from their expertise.
+* **For Clubs (B2B):** End-to-end member roster management, direct single/bulk Excel onboarding, annual renewal campaigns, unified payment batches (`PAY-YYYY-NNNN`), ephemeral QR digital membership cards, event logistics with dual fees and waitlists, pre-ride check-ins, club merchandising, and targeted in-app/Web Push broadcasts. Includes audience growth via **Follower Mode** and public teasers.
+* **For Ambassadors (B2B2C):** Verified VIP profiles and public showcases for mototourism creators to publish free and **Premium** itineraries with protected GPX files, organize routes into **Bundles**, manage privacy-first Follower authorizations (**Supporters**), and track GPX download analytics.
+* **For Riders (B2C):** A personal digital **Garage**, seamless multi-club switching (**Club Mode** vs. **Free Rider Mode**), cross-club digital cards and order history, community-rated GPX itineraries classified by real-world difficulty (`Rookie`, `Rider`, `Master`, `Wild`), direct navigation app export (e.g., OsmAnd+), and real-time notifications.
 
-- **For Riders:** Offers a personal digital Garage, and access to a global, community-rated repository of GPX itineraries classified by difficulty (Rookie, Medium, Advanced, Off-road). Manage own membership in multiple clubs or simply follow them to stay updated on public activities.
+---
 
-## 🛠️ Tech Stack
-- **Frontend:** Progressive Web App (PWA) with offline-first capabilities, built with Vite, React, TypeScript, and Tailwind CSS (targeting Android, iOS, and Desktop Web).
-- **Backend / BaaS:** PocketBase (SQLite, REST API, Realtime Server-Sent Events).
+## ✨ Implemented Features
 
+### 1. Multi-Tenant Club Architecture & Context Switching
+* Independent club tenants with custom branding (logo, hex brand accent color, HQ geocoded location, website), mono-brand support, public/private visibility, and opt-in **Follower Mode**.
+* Instant in-place context switching between **Club Mode** (with default club prioritization) and **Free Rider Mode**.
+* Shareable direct club links and **Club QR Codes** supporting self-service *Request to Join* and *Follow* flows—even for private clubs without exposing them in public directory search.
 
-## ✨ Core Features
-1. **Multi-Tenant Architecture:** Independent environments for different clubs with custom branding and public/private visibility. Includes support for mono-brand clubs (e.g., Royal Enfield).
-2. **Comprehensive Member Management:** Complete control over club rosters, handling active memberships, annual renewals, fee tracking, and roles (from simple Followers to official Members and Coordinators).
-3. **Advanced RSVP & Event Logistics:** Granular event planning (Day trips vs. Multi-day), capacity limits with automatic waitlists, and RSVP details (Pillion, Lunch, Overnight stay). Includes manual and QR-code based pre-ride check-ins for attendees. Event can be `Public`, `Public Teaser`, `Club & Followers-Only` or `Private`.
-4. **Global Itinerary Repository:** A centralized, community-driven catalog for GPX routes. Routes can be strictly `Private`, `Club`-only, `Public` for the global community to explore and rate, or `Premium` (curated and monetized by verified Ambassadors). Includes direct GPX download for standard navigation devices.
-5. **Club E-Commerce (Merch):** Reserve-now-pickup-later system for club merchandising, integrated with event check-ins for easy distribution.
+### 2. Member Registry, Direct Onboarding & Digital QR Card
+* **Compliance & Privacy-First Profiles:** Civil identity guard for club enrollment, progressive 3-threshold privacy consents with read-only consent history, and strict PII isolation (visible only to the member and their club's active Coordinators, with quick-call **SOS/ICE** and participant buttons).
+* **Real-Time Effective Status & Roster Cockpit:** 
+Membership status (`Active`, `In_Grace`, `Expired`, `Suspended`, `Pending`, `Follower`), progressive per-club member numbers, descriptive role titles, quick renewals, and full CSV/Excel roster export.
+* **Direct Roster Provisioning:** Single-member creation and zero-dependency bulk import (`.xlsx`, `.csv`, pasted Excel rows) creating immediately `Active` pre-verified memberships with 7-day activation links, verification tracking (`user_verified`), and server-side invite re-dispatch.
+* **Digital Membership Card:** Ephemeral QR code (60-minute anti-screenshot TTL, daily backend purge) with unauthenticated public graphic verification exposing zero PII when invalid.
 
-### 🚀 Roadmap (Planned Features)
-* **Live Group Tracking:** Ephemeral GPS tracking via PocketBase Realtime APIs for active events, providing Apripista (Lead) and Scopa (Sweep) with total visual control over the pack, including SOS and rubber-band alerts.
-* **Dynamic Event Check-In:** Automatic attendance logging using geofencing upon arrival at the meeting point.
+### 3. Events, Logistics, Check-In & Advance Payments
+* Official club events, unofficial rides, **Coordinators-Only** organizational events, and undated **"Proposed"** (`Date TBD`) events.
+* Multi-tier visibility (`Public`, `Brand_Only`, `Members_Only`, `Coordinators_Only`) with optional public/follower teasers (`public_teaser`).
+* Full RSVP workflow: vehicle selection from Garage, pillion/passenger, lunch and overnight headcounts, dynamic skill-mismatch warnings, capacity limits with automatic **FIFO waitlist promotion**, and dual fee calculation (per motorcycle + per person) supporting on-site or advance payment.
+* Coordinator check-in dashboard with attendance/payment filters, refund-review flags, SOS/latecomer quick-call, and 1-tap `In_Stock` merchandising handover at the meetup point.
 
+### 4. Collaborative Itineraries, Ambassadors & Bundles
+* Global repository across 4 scopes (`Private`, `Club`, `Public`, `Premium`) with composite ranking (proximity + rating + Ambassador boost), search, technical filters, GPX metadata extraction, route cloning/forking, and authenticated **protected GPX downloads** (with OsmAnd+ intent support and download analytics).
+* Community ratings (1–5 stars), perceived difficulty, and reviews featuring the **Supporter** badge for authorized bundle holders.
+* **Ambassador Ecosystem:** SuperAdmin-verified VIP profiles, searchable Ambassador Directory, public Showcases, **Ambassador of the Month** highlights, *Most Followed* leaderboards, and the **Ambassador Panel** to manage route **Bundles** and permanent follower authorizations.
+
+### 5. Club Merchandising & Unified Payment Batches
+* Single-line (no-cart) member shop with customizable items, self-service edit/cancel while `Requested`, and cross-club read-only order history (preserved even for expired/former members).
+* 6-state order lifecycle (`Requested`, `Paid`, `Ordered`, `In_Stock`, `Delivered`, `Cancelled`) with bulk Coordinator status updates and 2-sheet `.xlsx` supplier export.
+* **Unified Payment Batches (`PAY-YYYY-NNNN`):** Combine merchandising orders, annual membership renewals, and advance event fees into cumulative payment instructions displaying Club IBAN and payment details, with atomic Treasurer confirmation.
+
+### 6. Real-Time Notification Center, Web Push & Action Alerts
+* **Notification Center:** Realtime SSE-synced inbox with unread badges, deep-link routing, expiration cleanup, and multi-device state sync.
+* **Web Push & Club Broadcasts:** Per-device Web Push opt-in (with iOS/Android/Desktop setup guide), granular per-type push preferences, and Coordinator-to-Member broadcasts (`Normal` / `Urgent`) targeting `Active` and `In_Grace` members.
+* **Declarative Action Alerts Engine:** Server-evaluated live alerts in Home and navigation badges for open renewals, unpaid batches, pending registrations, `In_Stock` merch pickup, and incomplete profiles.
+
+---
+
+## 👥 Platform Roles
+
+| Role | Scope | Key Capabilities |
+| :--- | :--- | :--- |
+| **Guest** | Global | Browse public clubs, counters, public/teaser events & itineraries, Ambassador directory, and verify QR membership cards. |
+| **Registered** | Global | Manage profile, privacy consents & Digital Garage; author/rate/download GPX itineraries; follow clubs/Ambassadors; request club membership or creation; apply for Ambassador status. |
+| **Follower** | Per-Club | Follow clubs with `accepts_followers = true` and view teasers of `Members_Only` events and `Club` itineraries in Free Rider Mode. |
+| **Member** | Per-Club | Switch into Club Mode, access internal events/itineraries, show Digital QR Card, order from the Club Shop, and renew membership. |
+| **Coordinator** | Per-Club | Full club administration: settings, roster onboarding/import, approvals, renewals, official & Coordinators-Only events, check-in, merch catalog/orders, payment confirmation, and broadcasts. |
+| **Ambassador** | Global (VIP) | SuperAdmin-approved creator able to publish `Premium` itineraries, manage route Bundles, authorize Followers, and view GPX download analytics. |
+| **SuperAdmin** | Global | Platform governance: motorcycle brands catalog, club activation/suspension, Ambassador approvals, and telemetry monitor. |
+
+---
+
+## 🚀 Roadmap (Planned & Post-MVP Ideas)
+
+* **Live Group Tracking & On-Road Safety:** Ephemeral GPS tracking via PocketBase Realtime SSE with per-ride marshal roles (*Apripista*, *Staffetta*, *Scopa*), **Rubber-Band** separation alerts, manual **SOS** broadcasts, and **Zello PTT** radio deep links.
+* **Automated RSVP Nudges & Self Check-In:** Scheduled RSVP deadline reminders and geofenced / QR event check-in.
+* **Social & Club Communication (Post-MVP):** 1:1 Rider Friendships with private invite-only / hybrid *Club + Friends* unofficial rides, plus tenant-isolated Club Chat & Coordinator channels.
+* **Digital Garage Pro & Online Payments (Post-MVP):** Maintenance/deadline reminders (MOT, tax, insurance), odometer tracking, gamification achievements, in-app Stripe/PayPal checkout, and multilingual transactional email templates.
+
+---

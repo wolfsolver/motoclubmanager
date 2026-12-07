@@ -192,23 +192,29 @@
     .phone-preview {
       display: flex;
       justify-content: center;
+      align-items: flex-start;
+      gap: 1rem;
     }
 
     .phone-frame {
       background: #020617;
-      padding: 10px;
-      border-radius: 28px;
+      padding: 8px;
+      border-radius: 24px;
       border: 2px solid var(--border);
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
-      max-width: 300px;
+      max-width: 210px;
       width: 100%;
+    }
+
+    .phone-frame--dark {
+      margin-top: 1.5rem;
     }
 
     .phone-frame img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 20px;
+      border-radius: 16px;
     }
 
     /* Section Shared */
@@ -361,7 +367,7 @@
   <header>
     <div class="container nav-inner">
       <a href="/?open=1" class="brand">
-        <img src="./MotoClub-Ride&Route.png" alt="MotoClubManager.App Logo" />
+        <img src="./motoclubmanager-logo.png" alt="MotoClubManager.App Logo" />
         <div class="brand-text">
           <span>MotoClubManager.App</span>
           <span class="brand-subtitle">Built for Motorcycle Clubs, Ambassadors, and Riders.</span>
@@ -413,7 +419,10 @@
 
       <div class="phone-preview">
         <div class="phone-frame">
-          <img src="./Screenshot_20261122-161434.png" alt="MotoClubManager.App Mobile App Screenshot" />
+          <img src="./screenshot-home-light.png" alt="MotoClubManager.App — Light Mode (Daylight Road)" />
+        </div>
+        <div class="phone-frame phone-frame--dark">
+          <img src="./screenshot-home-dark.png" alt="MotoClubManager.App — Dark Mode (Tactical Asphalt)" />
         </div>
       </div>
     </div>
@@ -465,7 +474,7 @@
         <p>How MotoClubManager.App connects Clubs, Ambassadors, and Riders in a unified experience.</p>
       </div>
       <div class="infographic-box">
-        <img src="./infographic-motoclubmanager-small-en.png" alt="MotoClubManager.App Infographic" />
+        <img src="./infographic-motoclubmanager-en.jpg" alt="MotoClubManager.App Infographic" />
       </div>
     </section>
 

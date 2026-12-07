@@ -46,7 +46,7 @@ Le funzionalità visibili dipendono dal tuo ruolo nel contesto attivo:
 
 ## 2. Navigazione e Struttura dell'Interfaccia
 
-L'interfaccia dell'app (`/app`) è organizzata in tre aree principali:
+L'interfaccia dell'app (`/`) è organizzata in tre aree principali:
 
 ### Barra Superiore (TopBar)
 * **Pulsante Sinistro (Contesto Operativo):** apre il menu laterale sinistro per cambiare contesto (*Free Rider* o uno dei tuoi *Club*) e accedere agli strumenti del Club o agli Ambassador.
@@ -264,7 +264,7 @@ Nella scheda **Club** puoi sfogliare i Moto Club attivi, filtrarli e aprire la s
     * **Club visibile nella directory pubblica** *(attivo di default)*: rende il club ricercabile pubblicamente.
     * **Consenti ai rider non iscritti di seguire il club** *(disattivo di default)*: abilita la Modalità Follower e i teaser di eventi/itinerari.
   * **Esito:** vieni registrato come **Coordinatore** in attesa di approvazione del **SuperAdmin**; dopo l'attivazione potrai impostare anche sito web, quota associativa e tolleranza rinnovi in `Gestione Profilo Club`.
-* **Condivisione Club:** ogni Club dispone di un link diretto (`/app/clubs/:clubId`) e di un **QR Code** scansionabile per facilitare l'ingresso di nuovi soci.
+* **Condivisione Club:** ogni Club dispone di un link diretto (`/clubs/:clubId`) e di un **QR Code** scansionabile per facilitare l'ingresso di nuovi soci.
 
 ### Passare tra Modalità Free Rider e Modalità Club
 Apri il **Menu Sinistro (`Contesto Operativo`)**:
@@ -297,7 +297,7 @@ Configura nome, descrizione, logo, colore tema, sede, provincia operativa, sito 
 ### 10.3 Avviso ai Soci del Club (Broadcast)
 Invia una comunicazione diretta a tutti i soci ufficiali **Attivi** e **In tolleranza** del Club (i Follower sono esclusi):
 1. Scegli la priorità: **Avviso Normale** oppure **Avviso Urgente** (alta priorità push per cambi ritrovo, meteo o emergenze).
-2. Inserisci **Titolo**, **Messaggio**, un eventuale **collegamento rapido a un Evento attivo** (o deep link `/app/...`) e la **Scadenza automatica** (7 giorni, 30 giorni o data personalizzata).
+2. Inserisci **Titolo**, **Messaggio**, un eventuale **collegamento rapido a un Evento attivo** (o deep link `/...`) e la **Scadenza automatica** (7 giorni, 30 giorni o data personalizzata).
 
 ---
 
