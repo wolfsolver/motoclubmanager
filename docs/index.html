@@ -69,10 +69,15 @@
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', isDark ? '#181C24' : '#FFFFFF');
       } catch (e) { }
+      try {
+        var fontSize = localStorage.getItem('mc_font_size');
+        document.documentElement.style.fontSize =
+          fontSize === 'xlarge' ? '125%' : fontSize === 'large' ? '112.5%' : '100%';
+      } catch (e) { }
     })();
   </script>
-  <script type="module" crossorigin src="/assets/index-BHMiGJhb.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-4d9ZSTmX.css">
+  <script type="module" crossorigin src="/assets/index-B7sOcMfv.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Bfx5YN4h.css">
 <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
 
 <body
