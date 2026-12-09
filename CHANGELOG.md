@@ -13,6 +13,7 @@ This document tracks user-facing features, usability improvements, and documenta
 * **Legal Notice Updates:** Updated Privacy Notice and Club Onboarding Agreement Template notes to indicate that formal legal review is currently in progress.
 
 ### Usability & First-Time Experience
+* **Persistent Brand & Context Top Banner:** Extended the top-level app banner to production with inverted high-contrast Club color tinting (dark club tint with light text in Light Mode; light club tint with dark text in Dark Mode) and fixed yellow-and-black high-contrast styling in the Test sandbox.
 * **First-Logon Onboarding Wizard:** Introduced a guided welcome flow on first login to help new riders set up their profile, riding experience level, bike in the Digital Garage, and preferred Club or Free Rider mode.
 * **Global Font Size Scaling:** Added an accessible font-size selector in the personal area so riders can adjust text readability across the entire app on both mobile and desktop.
 
