@@ -45,4 +45,4 @@ Le conferme e le autorizzazioni vengono raccolte nei momenti pertinenti e tracci
 ## 6. Diritti dell'interessato e reclamo al Garante
 L'utente può esercitare in ogni momento i diritti previsti dagli articoli 15–22 del GDPR (accesso, rettifica, cancellazione, limitazione, opposizione e portabilità, nei limiti di legge) tramite gli strumenti disponibili nell'account o contattando il gestore della piattaforma, e mantiene il diritto di proporre reclamo al **Garante per la protezione dei dati personali**.
 
-> *Nota: il presente testo descrive l'impostazione operativa e tecnica della piattaforma; si raccomanda una revisione legale formale prima della pubblicazione definitiva.*
+> *Nota: il presente testo descrive l'impostazione operativa e tecnica della piattaforma; è attualmente in corso una revisione legale formale in vista della pubblicazione definitiva.*

@@ -5,6 +5,11 @@
 
 * **Join the community:** [https://motoclubmanager.app](https://motoclubmanager.app)
 * **Not sure yet and want to play around?** Try the sandbox at [https://test.motoclubmanager.app](https://test.motoclubmanager.app)
+* **Public Documentation:**
+  * [User Manual (EN)](https://motoclubmanager.app/site/user-manual-en.html) · [Manuale Utente (IT)](https://motoclubmanager.app/site/user_manual-it.html)
+  * [Privacy Notice (EN)](https://motoclubmanager.app/site/privacy-en.html) · [Informativa Privacy (IT)](https://motoclubmanager.app/site/privacy-it.html)
+  * [Club Onboarding Agreement Template (EN)](https://motoclubmanager.app/site/template-club-en.html) · [Template Accordo Club (IT)](https://motoclubmanager.app/site/template-club-it.html)
+  * [Functional Changelog](./CHANGELOG.md)
 
 <p align="center">
   <img src="docs/site/infographic-motoclubmanager-en.jpg" alt="MotoClubManager.App Infographic" width="100%" />
@@ -77,7 +82,7 @@ Membership status (`Active`, `In_Grace`, `Expired`, `Suspended`, `Pending`, `Fol
 
 ## 🚀 Roadmap (Planned & Post-MVP Ideas)
 
-* **Live Group Tracking & On-Road Safety:** Ephemeral GPS tracking via PocketBase Realtime SSE with per-ride marshal roles (*Apripista*, *Staffetta*, *Scopa*), **Rubber-Band** separation alerts, manual **SOS** broadcasts, and **Zello PTT** radio deep links.
+* **Live Group Tracking & On-Road Safety:** Ephemeral live GPS tracking with per-ride marshal roles (*Apripista*, *Staffetta*, *Scopa*), **Rubber-Band** separation alerts, manual **SOS** broadcasts, and **Zello PTT** radio deep links.
 * **Automated RSVP Nudges & Self Check-In:** Scheduled RSVP deadline reminders and geofenced / QR event check-in.
 * **Social & Club Communication (Post-MVP):** 1:1 Rider Friendships with private invite-only / hybrid *Club + Friends* unofficial rides, plus tenant-isolated Club Chat & Coordinator channels.
 * **Digital Garage Pro & Online Payments (Post-MVP):** Maintenance/deadline reminders (MOT, tax, insurance), odometer tracking, gamification achievements, in-app Stripe/PayPal checkout, and multilingual transactional email templates.

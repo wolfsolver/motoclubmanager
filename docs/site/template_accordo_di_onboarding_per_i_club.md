@@ -46,4 +46,4 @@ Il Club resta l'unico responsabile delle proprie attività associative, eventi, 
 * **Legale rappresentante / Referente:** `[Inserire nome e cognome]`
 * **Data e firma:** `[Inserire data e firma]`
 
-> *Nota: questo è un template pubblico di riferimento; i campi tra parentesi quadre e le clausole finali vanno personalizzati e validati con il supporto di un consulente legale prima dell'uso operativo.*
+> *Nota: questo è un template pubblico di riferimento; è attualmente in corso una revisione legale formale prima della versione definitiva da sottoscrivere in fase di attivazione del Club.*
