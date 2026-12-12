@@ -4,7 +4,7 @@
 > Bridging the gap between club logistics (like *Spond*) and the riding experience (like *Rever*).
 
 * **Join the community:** [https://motoclubmanager.app](https://motoclubmanager.app)
-* **Not sure yet and want to play around?** Try the sandbox at [https://test.motoclubmanager.app](https://test.motoclubmanager.app)
+* **Not sure yet and want to play around?** Try the sandbox at [https://test.motoclubmanager.app](https://test.motoclubmanager.app) — no registration required! Open **Sign In** and use the **TEST Quick-Login** panel to explore every role in 1 click.
 * **Public Documentation:**
   * [User Manual (EN)](https://motoclubmanager.app/site/user-manual-en.html) · [Manuale Utente (IT)](https://motoclubmanager.app/site/user_manual-it.html)
   * [Privacy Notice (EN)](https://motoclubmanager.app/site/privacy-en.html) · [Informativa Privacy (IT)](https://motoclubmanager.app/site/privacy-it.html)
@@ -77,6 +77,24 @@ Membership status (`Active`, `In_Grace`, `Expired`, `Suspended`, `Pending`, `Fol
 | **Coordinator** | Per-Club | Full club administration: settings, roster onboarding/import, approvals, renewals, official & Coordinators-Only events, check-in, merch catalog/orders, payment confirmation, and broadcasts. |
 | **Ambassador** | Global (VIP) | SuperAdmin-approved creator able to publish `Premium` itineraries, manage route Bundles, authorize Followers, and view GPX download analytics. |
 | **SuperAdmin** | Global | Platform governance: motorcycle brands catalog, club activation/suspension, Ambassador approvals, and telemetry monitor. |
+
+---
+
+## 🧪 Try the TEST Sandbox (No Sign-Up Required)
+
+Want to explore **MotoClubManager.App** as a Club Coordinator, Socio, Tesserato, Ambassador, or Free Rider?
+Visit **[https://test.motoclubmanager.app](https://test.motoclubmanager.app)**, open **Sign In**, and click any of the pre-configured demo accounts in the **TEST Quick-Login** panel (or log in manually with password `TestMoto2027!`):
+
+| Account | Name | What you can try |
+| :--- | :--- | :--- |
+| `coord.alfa@test.motoclub` | Marco Rossi | **Club Coordinator (Socio #1)** of *Riders Club Ryu*: manage members, approve pending requests, confirm pending merch/payment batches, run event check-ins, and send broadcasts. |
+| `socio.alfa@test.motoclub` | Giulia Bianchi | **Socio (#2)** & verified **Ambassador**: access `Soci_Only` assemblies, manage Premium itineraries and Bundles, and test RSVP dietary notes. |
+| `tess.alfa@test.motoclub` | Luca Verdi | **Tesserato** of *Riders Club Ryu*: view digital QR card, check non-fiscal receipts, track paid (`In_Stock`) and pending (`Requested`) merch orders, and join club events. |
+| `pending.alfa@test.motoclub` | Elena Neri | **Multi-Club User**: pending enrollment on *Riders Club Ryu* + active **Coordinator** of *Ducati Riders Beta* to test multi-tenant switching. |
+| `expired.alfa@test.motoclub` | Paolo Conti | **Expired Socio (#3)** on *Riders Club Ryu* + active **Tesserato** on *Ducati Riders Beta* to test renewal flows. |
+| `free.rider@test.motoclub` | Sara Ferri | **Free Rider**: no club memberships yet — ideal to try the First-Logon Onboarding Wizard and public route/club discovery. |
+
+> **Note:** The TEST sandbox is periodically reset to its clean demo dataset, so feel free to experiment freely (even destructively!).
 
 ---
 
