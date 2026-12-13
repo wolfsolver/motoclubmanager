@@ -37,7 +37,7 @@ Le conferme e le autorizzazioni vengono raccolte nei momenti pertinenti e tracci
 
 ## 5. Dati pubblici volontari, conservazione e backup (7 giorni)
 * **Dati pubblici scelti dall'utente:** Informazioni come la **Bio**, i **link a siti esterni** o gli elementi del profilo pubblico sono alimentate deliberatamente dall'utente secondo le regole del servizio.
-* **Rimozione dei dati:** Alla richiesta di rimozione dei dati personali (anche tramite funzionalità self-service), i dati sull'account/piattaforma vengono cancellati, fatto salvo quanto già esportato o conservato dal Club nel proprio registro soci per finalità amministrative.
+* **Rimozione dei dati e Registro Soci del Club:** Alla richiesta di cancellazione dell'account (anche tramite la funzionalità self-service in **Profilo → Privacy e consensi**), tutti i dati personali dell'account sulla piattaforma (inclusi contatti ICE, coordinate GPS di casa, intolleranze, garage, RSVP, recensioni e storico consensi) vengono cancellati immediatamente, mentre gli eventuali contenuti condivisi o pagamenti già saldati restano anonimizzati (*"Utente eliminato"*). Per i soli iscritti ufficiali (Soci/Tesserati) di un Club, i dati anagrafici obbligatori del registro soci vengono conservati come **snapshot** sul registro del Club (in stato *Sospeso*), che opera quale titolare autonomo del trattamento per gli obblighi associativi e amministrativi: per richiederne la rimozione dal libro soci occorre rivolgersi direttamente al Club interessato.
 * **Backup:** I sistemi di backup adottano un **backup giornaliero con sovrascrittura settimanale**: i dati rimossi possono permanere nei sistemi di backup fino a un massimo di **7 giorni** prima della sovrascrittura.
 
 ---
