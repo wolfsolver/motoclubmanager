@@ -43,9 +43,10 @@ Membership status (`Active`, `In_Grace`, `Expired`, `Suspended`, `Pending`, `Fol
 * **Direct Roster Provisioning:** Single-member creation and zero-dependency bulk import (`.xlsx`, `.csv`, pasted Excel rows) creating immediately `Active` pre-verified memberships with 7-day activation links, verification tracking (`user_verified`), and server-side invite re-dispatch.
 * **Digital Membership Card:** Ephemeral QR code (60-minute anti-screenshot TTL, daily backend purge) with unauthenticated public graphic verification exposing zero PII when invalid.
 
-### 3. Events, Logistics, Check-In & Advance Payments
-* Official club events, unofficial rides, **Coordinators-Only** organizational events, and undated **"Proposed"** (`Date TBD`) events.
-* Multi-tier visibility (`Public`, `Brand_Only`, `Members_Only`, `Coordinators_Only`) with optional public/follower teasers (`public_teaser`).
+### 3. Events, Private Rides, Friendships, Logistics & Advance Payments
+* Official club events, unofficial rides, **Private invite-only personal rides**, **Coordinators-Only** organizational events, and undated **"Proposed"** (`Date TBD`) events.
+* Multi-tier visibility (`Public`, `Private`, `Brand_Only`, `Members_Only`, `Soci_Only`, `Coordinators_Only`) with optional public/follower teasers (`public_teaser`) and an event **Manage Invites** modal (in the Participants/Management tab) to invite confirmed friends or club members with instant notifications.
+* **Rider Friendships:** dedicated *My Friends* section in Profile to connect via **15-minute multi-scan in-person QR codes** or **7-day single-use revocable share links** (WhatsApp, email, or native share) with 1-step mutual confirmation.
 * Full RSVP workflow: vehicle selection from Garage, pillion/passenger, lunch and overnight headcounts, dynamic skill-mismatch warnings, capacity limits with automatic **FIFO waitlist promotion**, and dual fee calculation (per motorcycle + per person) supporting on-site or advance payment.
 * Coordinator check-in dashboard with attendance/payment filters, refund-review flags, SOS/latecomer quick-call, and 1-tap `In_Stock` merchandising handover at the meetup point.
 

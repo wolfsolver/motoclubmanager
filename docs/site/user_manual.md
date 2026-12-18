@@ -124,8 +124,9 @@ Accedendo al **Profile Hub** dall'icona profilo in alto a destra (o dalla sideba
 * **Centro Notifiche:** raccoglie in tempo reale tutti gli avvisi (approvazioni socio, nuovi eventi, promozioni dalla lista d'attesa, stato ordini merchandising, scadenze rinnovi, broadcast del Club) sincronizzati su tutti i tuoi dispositivi.
 * **Notifiche Push:** puoi attivarle per singolo dispositivo e scegliere nel dettaglio quali categorie di notifica ricevere via push.
 
-### 5.3 Garage Digitale, Tessere e Ordini
+### 5.3 Garage Digitale, Amici, Tessere e Ordini
 * **Garage Digitale:** registra una o più moto (marca, modello, cilindrata, anno, targa/note) e indica la moto principale, usata in automatico negli RSVP agli eventi e nella verifica di compatibilità per i Club monomarca.
+* **I miei Amici:** aggiungi altri motociclisti mostrando dal vivo un **QR Code** (valido 15 minuti per più scansioni) oppure condividendo un **link di invito monouso** (valido 7 giorni, revocabile, inviabile via WhatsApp, email o condivisione nativa). Una volta confermata l'amicizia, potrai invitare i tuoi amici anche ai tuoi eventi privati.
 * **Le mie Tessere:** accesso rapido a tutte le tessere digitali dei tuoi Club.
 * **I miei Ordini Merchandising:** storico personale unico valido su tutti i Club (mantenuto consultabile anche in caso di iscrizione scaduta).
 
@@ -170,8 +171,8 @@ La sezione **Itinerari** permette di scoprire, pubblicare, valutare e scaricare 
 ## 8. Eventi, Wizard di Creazione, RSVP, Pagamenti e Check-in
 
 ### Tipologie e Visibilità degli Eventi
-* **Tipologie:** Eventi Ufficiali di Club, Uscite Non Ufficiali, Eventi `Solo Coordinatori` (riunioni/organizzazione interna) ed **Eventi Proposti (`Data da definire`)** per raccogliere interesse prima di fissare la data definitiva.
-* **Visibilità:** `Pubblico`, `Solo Marca` (per Club monomarca), `Solo Soci` e `Solo Coordinatori`, con opzione **Teaser Pubblico** per mostrare un'anteprima a Ospiti e Follower senza esporre dettagli sensibili.
+* **Tipologie:** Eventi Ufficiali di Club, Uscite Non Ufficiali, **Eventi Privati su invito** (personali), Eventi `Solo Coordinatori` (riunioni/organizzazione interna) ed **Eventi Proposti (`Data da definire`)** per raccogliere interesse prima di fissare la data definitiva.
+* **Visibilità e Inviti:** `Pubblico`, `Privato` (visibile solo al creatore e agli invitati), `Solo Marca`, `Solo Membri / Soci` e `Solo Coordinatori`, con opzione **Teaser Pubblico**. Chi gestisce l'evento può aprire il pulsante **Gestisci Inviti** nel tab *Partecipanti / Gestione* per invitare i propri **Amici** o i membri dei propri Club (con notifica immediata) e revocare eventuali inviti; gli eventi a cui sei invitato compaiono nel tab **Iscrizioni** così puoi confermare, mettere *In Forse* o rifiutare in qualsiasi momento.
 * **Proposte su Club non ancora reclamati:** i Rider possono proporre uscite pubbliche associate a Club storici presenti in elenco ma non ancora attivati, soggette a moderazione.
 
 ### Wizard di Creazione Evento
