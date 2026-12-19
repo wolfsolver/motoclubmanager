@@ -166,13 +166,18 @@ La sezione **Itinerari** permette di scoprire, pubblicare, valutare e scaricare 
 * **Classifica Composita:** gli itinerari possono essere ordinati per vicinanza, valutazione della community e rilevanza.
 * **Azioni sul Dettaglio:** vista e modifica a schermo intero, download protetto del file `.gpx`, clonazione/fork di un percorso, recensioni da 1 a 5 stelle con difficoltà percepita (e badge *Supporter* per chi è autorizzato su un Bundle Ambassador), condivisione diretta.
 
+### Luoghi e Punti di Interesse (POI)
+Nella stessa sezione (`Itinerari | Luoghi | Ambassador`) trovi il catalogo pubblico **Luoghi** per censire passi alpini, punti panoramici, ristori biker e borghi:
+* **Scheda Luogo:** immagine copertina (con lightbox), categoria, livello di difficoltà (`Rookie`–`Wild`), **altitudine rilevata automaticamente** dalle coordinate (modificabile), posizione con distanza GPS, *Apri in Mappe*, descrizione Markdown, link condivisibile e **recensioni da 1 a 5 stelle**.
+* **Importazione rapida da Maps:** puoi creare un nuovo luogo incollando un link di **Google Maps**, **Apple Maps** o **OpenStreetMap** direttamente nell'editor, oppure condividendo il luogo da Google Maps verso la PWA installata (*Web Share Target*).
+
 ---
 
 ## 8. Eventi, Wizard di Creazione, RSVP, Pagamenti e Check-in
 
 ### Tipologie e Visibilità degli Eventi
 * **Tipologie:** Eventi Ufficiali di Club, Uscite Non Ufficiali, **Eventi Privati su invito** (personali), Eventi `Solo Coordinatori` (riunioni/organizzazione interna) ed **Eventi Proposti (`Data da definire`)** per raccogliere interesse prima di fissare la data definitiva.
-* **Visibilità e Inviti:** `Pubblico`, `Privato` (visibile solo al creatore e agli invitati), `Solo Marca`, `Solo Membri / Soci` e `Solo Coordinatori`, con opzione **Teaser Pubblico**. Chi gestisce l'evento può aprire il pulsante **Gestisci Inviti** nel tab *Partecipanti / Gestione* per invitare i propri **Amici** o i membri dei propri Club (con notifica immediata) e revocare eventuali inviti; gli eventi a cui sei invitato compaiono nel tab **Iscrizioni** così puoi confermare, mettere *In Forse* o rifiutare in qualsiasi momento.
+* **Visibilità e Inviti:** `Pubblico`, `Privato` (visibile solo al creatore e agli invitati), `Solo Marca`, `Solo Membri / Soci` e `Solo Coordinatori`, con opzione **Teaser Pubblico**. Chi gestisce l'evento può aprire **Gestisci Inviti** direttamente dall'icona in alto nella barra del dettaglio evento per invitare i propri **Amici** o i membri dei propri Club (con notifica immediata) e revocare eventuali inviti; gli eventi a cui sei invitato compaiono nel tab **Iscrizioni** così puoi confermare, mettere *In Forse* o rifiutare in qualsiasi momento.
 * **Proposte su Club non ancora reclamati:** i Rider possono proporre uscite pubbliche associate a Club storici presenti in elenco ma non ancora attivati, soggette a moderazione.
 
 ### Wizard di Creazione Evento
@@ -188,6 +193,7 @@ La creazione di un evento (tramite il pulsante flottante `+`) è guidata da un *
 ### Pagamento Eventi Ufficiali e Check-in (Coordinatori)
 * Per gli eventi ufficiali con quota anticipata, il socio può saldare tramite il sistema di **Pagamenti Unificati** del Club (`PAY-YYYY-NNNN`) con IBAN e causale precompilata.
 * Al ritrovo, i Coordinatori dispongono della **Dashboard Check-in** con filtri per presenza/pagamento, pulsante chiamata rapida per ritardatari o emergenze SOS/ICE, gestione eventuali rimborsi e consegna in 1 tap del merchandising `In_Stock` ordinato dai presenti.
+* **Barra Azioni e Menu (`⋮`) del Dettaglio Evento:** nella barra superiore trovi le azioni rapide (*Gestisci Inviti*, *Modifica*, *Condividi*) e il menu `⋮` che raccoglie **Partecipa come Gruppo** (per iscrivere un altro Club ad un evento pubblico ufficiale), **Esporta Iscritti** (download in Excel `.xlsx` per chi gestisce l'evento), **Duplica Evento** (crea una nuova bozza precompilata con date azzerate) ed **Elimina Evento** (protetta da conferma e bloccata automaticamente se esistono pagamenti già effettuati).
 
 ---
 
