@@ -107,3 +107,18 @@ Visit **[https://test.motoclubmanager.app](https://test.motoclubmanager.app)**, 
 * **Digital Garage Pro & Online Payments (Post-MVP):** Maintenance/deadline reminders (MOT, tax, insurance), odometer tracking, gamification achievements, in-app Stripe/PayPal checkout, and multilingual transactional email templates.
 
 ---
+
+## 🙏 Third-Party Services & Attributions
+
+MotoClubManager.App relies on the following external services and open-source mapping/data libraries (also credited in-app under **Profile → Credits**):
+
+* **[OpenStreetMap](https://www.openstreetmap.org/copyright)** — Interactive map tiles and geographic data provided by OpenStreetMap contributors (ODbL license).
+* **[Leaflet](https://leafletjs.com)** — Open-source JavaScript library powering interactive maps across Events, Itineraries, and Places.
+* **[Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster)** — Open-source marker clustering and spiderfy plugin for Leaflet maps.
+* **[Photon (Komoot)](https://photon.komoot.io)** — Search-as-you-type geocoding autocomplete powered by OpenStreetMap data.
+* **[Nominatim](https://nominatim.openstreetmap.org)** — OpenStreetMap geocoding service used as an automatic fallback.
+* **[Open-Meteo](https://open-meteo.com)** — Free DEM elevation data for automatic altitude detection on Places.
+* **[Cloudflare Workers](https://workers.cloudflare.com)** — Serverless relay used for encrypted Web Push notification delivery.
+* **[GitHub Pages](https://pages.github.com)** — Static web hosting for the PWA frontend and official site.
+
+---
