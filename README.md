@@ -118,6 +118,7 @@ MotoClubManager.App relies on the following external services and open-source ma
 * **[Photon (Komoot)](https://photon.komoot.io)** — Search-as-you-type geocoding autocomplete powered by OpenStreetMap data.
 * **[Nominatim](https://nominatim.openstreetmap.org)** — OpenStreetMap geocoding service used as an automatic fallback.
 * **[Open-Meteo](https://open-meteo.com)** — Free DEM elevation data for automatic altitude detection on Places.
+* **[OSRM (Open Source Routing Machine)](https://project-osrm.org)** — Open-source road routing engine used to draw road-snapped route polylines on the waypoints mini-map and estimate realistic travel durations between stops.
 * **[Cloudflare Workers](https://workers.cloudflare.com)** — Serverless relay used for encrypted Web Push notification delivery.
 * **[GitHub Pages](https://pages.github.com)** — Static web hosting for the PWA frontend and official site.
 
