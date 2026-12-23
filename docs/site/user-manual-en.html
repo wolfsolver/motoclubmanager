@@ -730,7 +730,7 @@
             <li><strong>Live Action Alerts:</strong> smart reminders for open or grace-period renewals, unpaid batches, pending membership requests, <code>In_Stock</code> merch ready for pickup, and incomplete profiles.</li>
             <li><strong>Context-Aware Feed:</strong> upcoming events, recommended itineraries, suggested clubs, and <em>Ambassador of the Month</em> tailored to your active context.</li>
             <li><strong>GPS &amp; Fallback:</strong> distance calculations request device GPS only on explicit user gesture (iOS-compliant); when GPS is off, the app falls back to your profile city or the <strong>active Club's HQ</strong>.</li>
-            <li><strong>External Navigation:</strong> open meeting points or GPX routes directly in Google Maps, Apple Maps, or <strong>OsmAnd+</strong>.</li>
+            <li><strong>External Navigation &amp; Map Views:</strong> switch to the interactive <strong>Map view</strong> on Events, Itineraries, and Places, or open meeting points, multi-stop routes, and GPX tracks directly in Google Maps, Apple Maps, or <strong>OsmAnd+</strong>. An animated progress line along the TopBar subtly indicates active page/data loads.</li>
           </ul>
         </section>
 
@@ -749,6 +749,16 @@
             <code>Premium</code>), composite proximity + rating ranking, fullscreen viewing/editing with interactive map
             and elevation profile, protected <code>.gpx</code> downloads, route cloning/forking, and community reviews
             (featuring the <em>Supporter</em> badge for authorized Ambassador Bundle holders).
+          </p>
+          <h3>Route Waypoints, OSRM Mini-Map &amp; GPX Export</h3>
+          <p>
+            In the itinerary editor you can add ordered <strong>Waypoints</strong> from the <em>Places</em> directory or
+            manually (including map picking), edit address/name/notes inline via the pencil icon, and reorder stops via
+            <strong>Drag &amp; Drop</strong> (<code>≡</code>). A live <strong>OSRM road-snapped mini-map</strong> with
+            numbered pins (<code>0..N</code>) renders in both editor and detail views and can be <strong>expanded
+            fullscreen</strong> from the top-left button. When an itinerary has 2+ points and no author-uploaded
+            <code>.gpx</code> file, the detail view offers an instant <strong>Export GPX</strong> button (clean GPX 1.1
+            ready for motorcycle navigators).
           </p>
           <h3>Places &amp; Points of Interest (POI)</h3>
           <p>
@@ -772,18 +782,25 @@
             received invitations appear in the <strong>Registered</strong> tab so invitees can respond at any time. Riders can also propose
             public rides associated with unclaimed historical clubs (subject to moderation).
           </p>
-          <h3>Event Creation Wizard</h3>
+          <h3>Event Creation Wizard &amp; Guided Vertical Timeline</h3>
           <p>
-            Tapping the <code>+</code> FAB opens a step-by-step <strong>Event Creation Wizard</strong> covering title,
-            status (confirmed or proposed), geocoded meeting point, <strong>linked GPX Itinerary</strong>, riding
-            metrics, capacity limits, logistics options (pillion, lunch, overnight stay), and dual fees (per bike and/or
-            per person, on-site or advance payment).
+            Tapping the <code>+</code> FAB opens a step-by-step <strong>Event Creation Wizard</strong> featuring a
+            reusable <strong>24h radial clock picker</strong>, geocoded meeting point, <strong>meetup &rarr; departure
+            pause</strong>, <strong>linked GPX Itinerary</strong>, riding metrics, capacity, logistics, and fees. The
+            <strong>Guided Vertical Timeline</strong> calculates cascading arrivals and departures via
+            <strong>OSRM</strong> using the event's pace level (<code>Rookie</code> +30m/h, <code>Rider</code> +15m/h,
+            <code>Master</code>/<code>Wild</code> +15m/2h), quick stop chips (<code>0/15/30/60/90/Manual</code> with a
+            5-min radial duration wheel, default <code>30m</code>), an optional <strong>Round departures to 15
+            min</strong> toggle, tappable <strong>manual per-leg drive overrides</strong>, inline stop editing,
+            <strong>Drag &amp; Drop</strong> reordering, <strong>Overnight / Day 2</strong> dividers, per-stop/per-day
+            <strong>Open-Meteo weather chips</strong> (for events within 15 days), a live <strong>fullscreen-expandable
+            mini-map</strong>, and <strong>GPX 1.1 export</strong> with interpolated real timestamps.
           </p>
           <h3>RSVP, Waitlist &amp; Check-in</h3>
           <ul>
             <li>Pick a bike from your Garage, select logistics options, and receive automatic warnings if event difficulty exceeds your experience level.</li>
             <li>When capacity is reached, new RSVPs enter the <strong>Waitlist</strong> with automatic FIFO promotion and instant notifications.</li>
-            <li>Coordinators use the <strong>Check-in Dashboard</strong> with attendance/payment filters, quick-call buttons for latecomers or SOS/ICE, and 1-tap <code>In_Stock</code> merch handover.</li>
+            <li>Coordinators use the <strong>Check-in Dashboard</strong> with attendance/payment filters, quick-call buttons for latecomers or SOS/ICE, and 1-tap <code>In_Stock</code> merch handover. Status transitions to <code>Open</code> (from 4h before meetup) and <code>Completed</code> (after event end) are protected by time-window guards and confirmation dialogs.</li>
             <li><strong>Top Toolbar &amp; Overflow Menu (<code>⋮</code>):</strong> quick icons for <em>Manage Invites</em>, <em>Edit</em>, and <em>Share</em> sit in the top bar, while the <code>⋮</code> menu provides <strong>Participate as Group</strong>, <strong>Export Attendees</strong> (<code>.xlsx</code>), <strong>Duplicate Event</strong> (pre-filled draft), and <strong>Delete Event</strong> (automatically blocked if completed payments exist).</li>
           </ul>
         </section>

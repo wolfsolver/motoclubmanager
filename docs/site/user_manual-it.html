@@ -730,7 +730,7 @@
             <li><strong>Avvisi Operativi Live:</strong> promemoria automatici su rinnovi aperti o in periodo di grazia, pagamenti in attesa, richieste socio pendenti, merchandising <code>In_Stock</code> da ritirare e profilo incompleto.</li>
             <li><strong>Contenuti Contestuali:</strong> prossimi eventi, itinerari consigliati, Club suggeriti e vetrina <em>Ambassador del Mese</em> filtrati sul contesto attivo.</li>
             <li><strong>GPS e Fallback:</strong> il calcolo delle distanze usa il GPS su richiesta esplicita (compatibile con iOS); se non attivo, utilizza l'indirizzo del profilo o la <strong>sede del Club attivo</strong>.</li>
-            <li><strong>Navigazione Esterna:</strong> da eventi e itinerari puoi aprire subito il punto di ritrovo o il GPX su Google Maps, Apple Maps o <strong>OsmAnd+</strong>.</li>
+            <li><strong>Navigazione Esterna e Viste Mappa:</strong> da eventi, itinerari e luoghi puoi usare la <strong>vista Mappa interattiva</strong> oppure aprire subito il punto di ritrovo, il percorso multi-tappa o il GPX su Google Maps, Apple Maps o <strong>OsmAnd+</strong>. Una barra colorata animata lungo la TopBar segnala discretamente i caricamenti in corso.</li>
           </ul>
         </section>
 
@@ -749,6 +749,16 @@
             <code>Premium</code>), ordinamento composito per vicinanza e rating, visualizzazione/modifica a schermo
             intero con mappa e profilo altimetrico, download protetto del file <code>.gpx</code>, clonazione/fork e
             recensioni certificate (con badge <em>Supporter</em> per gli utenti autorizzati sui Bundle Ambassador).
+          </p>
+          <h3>Tappe del Percorso, Mini-Mappa OSRM ed Export GPX</h3>
+          <p>
+            Negli itinerari puoi definire un elenco ordinato di <strong>Tappe (Waypoints)</strong> scegliendole dal
+            catalogo <em>Luoghi</em> o manualmente (con selettore su mappa), modificarne indirizzo/nome/nota tramite la
+            matita inline e riordinarle con <strong>Drag &amp; Drop</strong> (<code>≡</code>). Una
+            <strong>mini-mappa live con tracciato stradale OSRM</strong> e pin numerati (<code>0..N</code>) è visibile
+            sia in modifica che in dettaglio e può essere <strong>espansa a tutto schermo</strong> dal pulsante in alto
+            a sinistra. Se l'itinerario ha almeno 2 punti e nessun file <code>.gpx</code> ufficiale caricato dall'autore,
+            il dettaglio offre il pulsante <strong>Esporta GPX</strong> (GPX 1.1 pronto per i navigatori moto).
           </p>
           <h3>Luoghi e Punti di Interesse (POI)</h3>
           <p>
@@ -772,18 +782,27 @@
             gli inviti ricevuti restano visibili nel tab <strong>Iscrizioni</strong>. È inoltre possibile proporre
             eventi pubblici su Club storici non ancora reclamati (soggetti a moderazione).
           </p>
-          <h3>Wizard di Creazione Evento</h3>
+          <h3>Wizard di Creazione Evento e Timeline Verticale Guidata</h3>
           <p>
-            Dal pulsante flottante <code>+</code> un <strong>Wizard guidato</strong> accompagna passo passo nella
-            definizione di dettagli, stato (confermato o proposto), luogo geocodificato, <strong>collegamento a un
-            Itinerario GPX</strong>, metriche di guida, capienza, opzioni logistiche (passeggero, pranzo, pernottamento)
-            ed eventuali quote (per moto e/o per persona, sul posto o anticipate).
+            Dal pulsante flottante <code>+</code> un <strong>Wizard guidato</strong> accompagna nella definizione di
+            dettagli, stato (confermato o proposto), orari tramite <strong>selettore radiale orologio 24h</strong>,
+            luogo geocodificato, <strong>pausa ritrovo &rarr; partenza</strong>, <strong>collegamento a un Itinerario
+            GPX</strong>, metriche, capienza, opzioni logistiche e quote. Nella sezione <strong>Tappe del
+            percorso</strong> la <strong>Timeline Verticale Guidata</strong> calcola a cascata arrivi e ripartenze via
+            <strong>OSRM</strong> in base al livello del giro (<code>Rookie</code> +30m/h, <code>Rider</code> +15m/h,
+            <code>Master</code>/<code>Wild</code> +15m/2h), con chip sosta rapidi
+            (<code>0/15/30/60/90/Manuale</code> con ruota radiale 5m, default <code>30m</code>), opzione
+            <strong>Arrotonda ripartenze ai 15 min</strong>, <strong>override manuale della singola tratta</strong>
+            (cliccando il connettore tra due tappe), modifica inline, riordino <strong>Drag &amp; Drop</strong>,
+            gestione <strong>Pernotto / Giorno 2</strong>, <strong>previsioni meteo Open-Meteo</strong> per tappa e
+            giorno (eventi entro 15 giorni), <strong>mini-mappa live espandibile a tutto schermo</strong> ed
+            <strong>Esporta GPX 1.1</strong> (con orari reali interpolati).
           </p>
           <h3>RSVP, Waitlist e Check-in</h3>
           <ul>
             <li>Selezioni la moto dal Garage, scegli le opzioni logistiche e ricevi avvisi se la difficoltà supera la tua esperienza.</li>
             <li>A capienza raggiunta entri in <strong>Lista d'Attesa (Waitlist)</strong> con promozione automatica FIFO e notifica immediata.</li>
-            <li>I Coordinatori dispongono della <strong>Dashboard Check-in</strong> con filtri presenza/pagamento, chiamata rapida SOS/ritardatari e consegna in 1 tap del merchandising <code>In_Stock</code>.</li>
+            <li>I Coordinatori dispongono della <strong>Dashboard Check-in</strong> con filtri presenza/pagamento, chiamata rapida SOS/ritardatari e consegna in 1 tap del merchandising <code>In_Stock</code>. L'apertura check-in (<code>Open</code>, da 4h prima del ritrovo) e la chiusura (<code>Completed</code>, dopo fine evento) sono protette da finestre temporali e conferma esplicita.</li>
             <li><strong>Barra Azioni e Menu (<code>⋮</code>):</strong> oltre a <em>Gestisci Inviti</em>, <em>Modifica</em> e <em>Condividi</em> in alto, il menu <code>⋮</code> offre <strong>Partecipa come Gruppo</strong>, <strong>Esporta Iscritti</strong> (Excel <code>.xlsx</code>), <strong>Duplica Evento</strong> (nuova bozza precompilata) ed <strong>Elimina Evento</strong> (bloccata automaticamente se sono presenti pagamenti effettuati).</li>
           </ul>
         </section>

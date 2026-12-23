@@ -146,8 +146,9 @@ Accedendo al **Profile Hub** dall'icona profilo in alto a destra (o dalla sideba
 * Per calcolare la distanza dagli itinerari e dagli eventi l'app utilizza, su tua richiesta esplicita (pienamente compatibile con i permessi **iOS**), la posizione GPS del dispositivo.
 * Se il GPS non è attivo, viene usato come fallback l'indirizzo del tuo profilo oppure la **sede del Club attivo**.
 
-### Navigazione su Mappe Esterne
-Da qualsiasi evento o itinerario puoi aprire il punto di ritrovo o la traccia direttamente nelle app di navigazione installate (es. Google Maps, Apple Maps, **OsmAnd+** per file GPX).
+### Navigazione su Mappe Esterne e Viste Mappa
+* Da qualsiasi evento, itinerario o luogo puoi passare alla **vista Mappa interattiva** con pin geolocalizzati o aprire il punto di ritrovo / percorso multi-tappa direttamente su **Google Maps**, **Apple Maps** o **OsmAnd+**.
+* La **barra di caricamento animata** integrata lungo la linea superiore della TopBar segnala in modo discreto il caricamento delle pagine e dei dati in corso.
 
 ---
 
@@ -166,6 +167,11 @@ La sezione **Itinerari** permette di scoprire, pubblicare, valutare e scaricare 
 * **Classifica Composita:** gli itinerari possono essere ordinati per vicinanza, valutazione della community e rilevanza.
 * **Azioni sul Dettaglio:** vista e modifica a schermo intero, download protetto del file `.gpx`, clonazione/fork di un percorso, recensioni da 1 a 5 stelle con difficoltà percepita (e badge *Supporter* per chi è autorizzato su un Bundle Ambassador), condivisione diretta.
 
+### Tappe del Percorso, Mini-Mappa OSRM ed Export GPX
+* **Tappe ordinate (Waypoints):** in modifica itinerario puoi aggiungere soste e passi pescando dal catalogo **Luoghi** o inserendo un punto manuale (anche con selettore su mappa), modificarne indirizzo/nome/nota tramite la matita inline e riordinarle con **Drag & Drop** (`≡`).
+* **Mini-Mappa Live & Schermo Intero:** appena sono presenti delle tappe, una mini-mappa con pin numerati (`0` partenza, `1..N` tappe) e tracciato stradale calcolato via **OSRM** si aggiorna in tempo reale sia in modifica che in dettaglio, con pulsante in alto a sinistra per **espanderla a tutto schermo**.
+* **Esporta GPX dalle tappe:** nella vista dettaglio di itinerari con almeno 2 punti (quando non è già presente un file `.gpx` ufficiale caricato dall'autore) puoi esportare al volo un file **GPX 1.1** pronto per i navigatori moto (`<wpt>` + traccia stradale `<trk>` pulita).
+
 ### Luoghi e Punti di Interesse (POI)
 Nella stessa sezione (`Itinerari | Luoghi | Ambassador`) trovi il catalogo pubblico **Luoghi** per censire passi alpini, punti panoramici, ristori biker e borghi:
 * **Scheda Luogo:** immagine copertina (con lightbox), categoria, livello di difficoltà (`Rookie`–`Wild`), **altitudine rilevata automaticamente** dalle coordinate (modificabile), posizione con distanza GPS, *Apri in Mappe*, descrizione Markdown, link condivisibile e **recensioni da 1 a 5 stelle**.
@@ -180,11 +186,16 @@ Nella stessa sezione (`Itinerari | Luoghi | Ambassador`) trovi il catalogo pubbl
 * **Visibilità e Inviti:** `Pubblico`, `Privato` (visibile solo al creatore e agli invitati), `Solo Marca`, `Solo Membri / Soci` e `Solo Coordinatori`, con opzione **Teaser Pubblico**. Chi gestisce l'evento può aprire **Gestisci Inviti** direttamente dall'icona in alto nella barra del dettaglio evento per invitare i propri **Amici** o i membri dei propri Club (con notifica immediata) e revocare eventuali inviti; gli eventi a cui sei invitato compaiono nel tab **Iscrizioni** così puoi confermare, mettere *In Forse* o rifiutare in qualsiasi momento.
 * **Proposte su Club non ancora reclamati:** i Rider possono proporre uscite pubbliche associate a Club storici presenti in elenco ma non ancora attivati, soggette a moderazione.
 
-### Wizard di Creazione Evento
+### Wizard di Creazione Evento e Timeline Verticale Guidata delle Tappe
 La creazione di un evento (tramite il pulsante flottante `+`) è guidata da un **Wizard multi-step** che organizza in modo chiaro:
 1. titolo, descrizione, tipologia, stato (*Confermato* o *Proposto / Data da definire*) e visibilità;
-2. date, luogo di ritrovo geocodificato, **collegamento a un Itinerario GPX** e metriche di guida (chilometraggio, durata, difficoltà);
-3. capienza massima, opzioni logistiche (passeggero, pranzo, pernottamento) ed eventuali **quote di partecipazione** (per moto e/o per persona, con pagamento sul posto o anticipato).
+2. date e orari (con **selettore radiale orologio 24h**), luogo di ritrovo geocodificato, **pausa ritrovo → partenza**, **collegamento a un Itinerario GPX** e metriche di guida (chilometraggio, durata, difficoltà);
+3. **Timeline Verticale Guidata delle Tappe:** aggiungi tappe da *Luoghi* o manualmente, riordinale con **Drag & Drop** (`≡`) e modificale inline (icona matita). Il sistema calcola automaticamente arrivi e ripartenze a cascata via **OSRM** applicando il margine del livello selezionato (`Rookie` +30m/h, `Rider` +15m/h, `Master`/`Wild` +15m/2h), con:
+   * chip rapidi di sosta (`0 / 15 / 30 / 60 / 90 / Manuale` con ruota radiale a step di 5 min, default `30` min) e opzione **Arrotonda ripartenze ai 15 min**;
+   * **modifica manuale della singola tratta** cliccando sul connettore tra due tappe (senza moltiplicatore di livello, utile per parate lente o tratti fuoristrada) con ripristino automatico in 1 tap;
+   * **giri su più giorni (Pernotto):** attiva il toggle *Pernotto* su una tappa intermedia per inserire il divisore `Giorno 2` e l'orario indipendente di ripartenza mattutina;
+   * **mini-mappa live** in modifica e dettaglio (espandibile a tutto schermo), **previsioni meteo Open-Meteo** per ogni tappa e giorno (per eventi entro 15 giorni), navigazione multi-tappa su Maps ed **Esporta GPX 1.1** (comprensivo di orari reali interpolati lungo la traccia);
+4. capienza massima, opzioni logistiche (passeggero, pranzo, pernottamento) ed eventuali **quote di partecipazione** (per moto e/o per persona, con pagamento sul posto o anticipato).
 
 ### Iscrizione (RSVP) e Lista d'Attesa
 * Selezioni la moto dal tuo **Garage**, indichi passeggero, pranzo e pernottamento e ricevi un avviso automatico se la difficoltà dell'uscita supera il tuo livello di esperienza.
@@ -192,7 +203,7 @@ La creazione di un evento (tramite il pulsante flottante `+`) è guidata da un *
 
 ### Pagamento Eventi Ufficiali e Check-in (Coordinatori)
 * Per gli eventi ufficiali con quota anticipata, il socio può saldare tramite il sistema di **Pagamenti Unificati** del Club (`PAY-YYYY-NNNN`) con IBAN e causale precompilata.
-* Al ritrovo, i Coordinatori dispongono della **Dashboard Check-in** con filtri per presenza/pagamento, pulsante chiamata rapida per ritardatari o emergenze SOS/ICE, gestione eventuali rimborsi e consegna in 1 tap del merchandising `In_Stock` ordinato dai presenti.
+* Al ritrovo, i Coordinatori dispongono della **Dashboard Check-in** con filtri per presenza/pagamento, pulsante chiamata rapida per ritardatari o emergenze SOS/ICE, gestione eventuali rimborsi e consegna in 1 tap del merchandising `In_Stock` ordinato dai presenti. Le transizioni di stato verso **`Open`** (da 4 ore prima del ritrovo) e **`Completed`** (a fine evento) sono protette da finestre temporali e modale di conferma per evitare aperture o chiusure accidentali.
 * **Barra Azioni e Menu (`⋮`) del Dettaglio Evento:** nella barra superiore trovi le azioni rapide (*Gestisci Inviti*, *Modifica*, *Condividi*) e il menu `⋮` che raccoglie **Partecipa come Gruppo** (per iscrivere un altro Club ad un evento pubblico ufficiale), **Esporta Iscritti** (download in Excel `.xlsx` per chi gestisce l'evento), **Duplica Evento** (crea una nuova bozza precompilata con date azzerate) ed **Elimina Evento** (protetta da conferma e bloccata automaticamente se esistono pagamenti già effettuati).
 
 ---
